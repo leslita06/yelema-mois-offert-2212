@@ -696,7 +696,7 @@ body.fige-appel .hero{position:relative;z-index:2000}
 .ap-musique svg{width:14px;height:14px}
 .appel:not([data-etat=entrant]) .ap-musique{display:none}
 .ap-entrant{margin-bottom:26px}
-.titre-fete{display:inline-flex;align-items:center;gap:10px;white-space:nowrap!important;text-wrap:nowrap!important;font-size:clamp(21px,5.7vw,46px)!important;background:linear-gradient(90deg,#c8102e,#e4765a 45%,#d89b1d);-webkit-background-clip:text;background-clip:text;color:transparent!important;max-width:none!important}
+.titre-fete{display:inline-flex;align-items:center;gap:10px;white-space:nowrap!important;text-wrap:nowrap!important;font-size:clamp(16px,5.3vw,46px)!important;background:linear-gradient(90deg,#c8102e,#e4765a 45%,#d89b1d);-webkit-background-clip:text;background-clip:text;color:transparent!important;max-width:none!important}
 .titre-fete img{width:clamp(28px,7vw,54px);height:auto;animation:sautille 2.6s ease-in-out infinite}
 @keyframes sautille{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
 .sous-fete{margin:6px 0 0;font-size:18px;color:var(--violet);font-weight:600}
@@ -715,6 +715,17 @@ body.fige-appel .hero{position:relative;z-index:2000}
 .indic-liste li{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;cursor:pointer;font-size:15px}
 .indic-liste li b{min-width:48px;color:var(--nuit)}
 .indic-liste li:hover,.indic-liste li[aria-selected]{background:#f1eefb}
+
+/* === v10 mobile === */
+@media (max-width:600px){
+  #ap-grand{top:10px;right:10px;min-height:40px;width:40px;padding:0;justify-content:center}
+  #ap-grand span{display:none}
+  .ap-nom{padding:0 44px}
+}
+@media (max-width:400px){
+  .hero .nav .marque span{display:none}
+  .cadeau-btn{font-size:14px;padding:0 14px}
+}
 </style>
 </head>
 <body>
