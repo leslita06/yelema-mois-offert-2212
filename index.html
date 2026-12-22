@@ -628,6 +628,60 @@ body.fige .bandeau-mois{visibility:hidden}
 .fin{padding:36px 0 26px}
 .fin .pied{border-top:0;margin-top:0;padding-top:0}
 @media (max-width:620px){.pn-puces{gap:6px}.pn-puces span{font-size:13px;padding:7px 11px}}
+
+/* === v6 === */
+.cadeau-btn{gap:8px;background:linear-gradient(180deg,var(--or-1),var(--or-2));color:var(--nuit-2);border:0;box-shadow:0 8px 20px rgba(240,170,40,.35)}
+.cadeau-btn img{width:26px;height:26px;margin:-4px 0}
+.appel[data-etat=entrant] .ondes{display:none}
+.ap-ville{max-width:26ch;text-align:center;font-size:16px;line-height:1.35}
+.ap-outils{display:flex;gap:10px;margin:14px 0 18px}
+.ap-outil{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.ap-outil svg{width:18px;height:18px}
+.ap-outil[aria-pressed=true]{background:#fff;color:var(--nuit);border-color:#fff}
+.appel[data-etat=fini] #ap-musique{display:none}
+.ap-entrant{margin-top:10px}
+.appel.plein .ap-outils{margin:6px 0 10px}
+.pn-gratuit{font-size:15px;margin-top:18px}
+.mois{padding:52px 0 24px}
+.mois .equipe-tete h2{max-width:24ch}
+.arche-cadeau{position:absolute!important;top:16px;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%);z-index:3!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:6px;width:max-content;padding:5px 12px 5px 6px!important;border-radius:999px;background:rgba(255,255,255,.92)!important;color:var(--nuit-2)!important;font-size:12.5px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .2s}
+.arche-cadeau img{position:static!important;width:24px!important;height:24px!important;object-fit:contain}
+.arche:hover .arche-cadeau{transform:translateX(-50%) scale(1.06)}
+.fiche{position:fixed;inset:0;z-index:1500;display:grid;place-items:center;padding:16px}
+.fiche[hidden]{display:none}
+.fiche-fond{position:absolute;inset:0;background:rgba(23,14,56,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.fiche-boite{position:relative;width:min(760px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:28px;transform-origin:var(--ox) var(--oy);transform:scale(.6);opacity:0;transition:transform .32s cubic-bezier(.2,.9,.3,1.15),opacity .2s}
+.fiche.ouverte .fiche-fond{opacity:1}
+.fiche.ouverte .fiche-boite{transform:none;opacity:1}
+.fiche .vedette{margin:0;border-radius:28px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.fiche-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#f1eefb;color:var(--nuit);display:grid;place-items:center;cursor:pointer}
+.fiche-x svg{width:20px;height:20px}
+.fiche .v-sait{grid-template-columns:repeat(5,1fr)}
+@media (max-width:620px){.fiche .v-sait{grid-template-columns:repeat(3,1fr)}.fiche .vedette{padding:20px 14px 22px}}
+#contact{padding:24px 0 56px}
+.contact{position:relative;overflow:visible;padding:34px 22px 28px}
+.contact-boite{position:absolute;top:-34px;right:-10px;width:86px;transform:rotate(8deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.contact-choix{margin:-8px 0 14px;color:var(--violet);font-weight:600}
+.contact-choix:empty{display:none}
+.fin{padding:30px 0 30px;position:relative;overflow:hidden}
+.fin>.asterisque{left:auto;right:-26px;top:auto;bottom:-30px;width:130px;opacity:.9}
+.fin .pied{max-width:1240px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.pied-liens{flex-wrap:wrap;justify-content:flex-end;margin-right:110px}
+.pied-liens a.site{display:inline-flex;align-items:center;gap:8px;width:auto}
+.pied-liens a.site svg{width:17px;height:17px}
+@media (max-width:700px){.fin .pied{flex-direction:column;align-items:flex-start;gap:18px}.pied-liens{justify-content:flex-start;margin-right:70px}.fin>.asterisque{width:96px}}
+
+/* === guirlande de sapin === */
+.guirlande{height:72px;margin-bottom:0;overflow:visible}
+.guirlande svg.sapin{position:absolute;left:0;top:0;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.guirlande .lu{animation:luit 2.2s ease-in-out infinite}
+@keyframes luit{0%,100%{opacity:1}50%{opacity:.35}}
+.guirlande .boule{animation:balance 4s ease-in-out infinite}
+@keyframes balance{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.hero .guirlande{position:absolute;left:0;right:0;top:0;z-index:3}
+.hero .nav{padding-top:70px;margin-top:0}
+@media (max-width:600px){.hero .nav{padding-top:58px}}
+@media (prefers-reduced-motion:reduce){.guirlande .lu,.guirlande .boule{animation:none}}
 </style>
 </head>
 <body>
@@ -641,20 +695,23 @@ body.fige .bandeau-mois{visibility:hidden}
   <div class="neige" id="neige-haut" aria-hidden="true"></div>
   <div class="guirlande" id="guirlande-haut" aria-hidden="true"></div>
   <div class="wrap">
-    <nav class="nav"><a class="marque" href="https://yelema.ai" target="_blank" rel="noopener" aria-label="Yelema"><img src="img/favicon.svg" alt=""><span>Yelema</span></a><a class="connexion" href="#mois">Mon mois offert</a></nav>
+    <nav class="nav"><a class="marque" href="https://yelema.ai" target="_blank" rel="noopener" aria-label="Yelema"><img src="img/favicon.svg" alt=""><span>Yelema</span></a><a class="connexion cadeau-btn" href="#mois"><img src="img/box.webp" alt="">Mon mois offert</a></nav>
     <div class="scene-pn" id="pere-noel">
-      <h1 class="t dore pn-h1">Passez Noël avec notre Père Noël</h1>
-      <p class="pn-lead">Il fait rêver vos enfants pendant toutes les fêtes.</p>
+      <h1 class="t dore pn-h1">Passez les fêtes avec notre Père Noël</h1>
+      <p class="pn-lead">Il fait rêver vos enfants et leur crée un univers magique !</p>
       <div class="appel" id="appel" data-etat="entrant">
         <div class="ap-video"><video id="pn-video" src="video/pere-noel.mp4" poster="video/pere-noel.jpg" muted loop playsinline autoplay aria-label="Le Père Noël"></video>
           <div class="ap-etat"><span class="tel-pt"></span><span id="ap-etat">Appel entrant</span></div>
           <div class="ap-sous" id="ap-sous" aria-live="polite"></div>
-          <button type="button" class="ap-grand" id="ap-grand" aria-pressed="false" aria-label="Agrandir l'appel" title="Agrandir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
         </div>
         <div class="ap-cote">
           <div class="ap-nom">Père Noël</div>
-          <div class="ap-ville">Pôle Nord, via Abidjan 🎄</div>
+          <div class="ap-ville">Je suis là pour vous faire passer de belles fêtes !</div>
           <div class="ondes" aria-hidden="true"><i style="--d:0s"></i><i style="--d:.15s"></i><i style="--d:.3s"></i><i style="--d:.45s"></i><i style="--d:.6s"></i><i style="--d:.3s"></i><i style="--d:.1s"></i></div>
+          <div class="ap-outils">
+            <button type="button" class="ap-outil" id="ap-musique" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Musique</span></button>
+            <button type="button" class="ap-outil" id="ap-grand" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Agrandir</span></button>
+          </div>
           <div class="ap-entrant">
             <button type="button" class="ap-decroche" id="pn-decroche" aria-label="Appeler le Père Noël"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
             <b>Appeler le Père Noël</b>
@@ -674,7 +731,6 @@ body.fige .bandeau-mois{visibility:hidden}
           </div>
         </div>
       </div>
-      <div class="pn-puces"><span>📖 Des contes à leur prénom</span><span>😄 Des blagues</span><span>✉️ Leur lettre au Père Noël</span></div>
       <p class="pn-gratuit">Appel gratuit pendant toutes les fêtes, sans inscription.</p>
     </div>
   </div>
@@ -682,14 +738,19 @@ body.fige .bandeau-mois{visibility:hidden}
 
 <section id="mois" class="mois">
   <div class="wrap">
-    <div class="equipe-tete rv"><h2>En janvier, 1 mois offert avec l'Expert IA de votre choix</h2></div>
+    <div class="equipe-tete rv"><h2>Dès janvier, bénéficiez d'un mois offert avec l'Expert IA de votre choix</h2></div>
   </div>
   <div class="arches-cadre">
     <div class="arches" id="gelules"></div>
     <button type="button" class="arches-nav" id="arche-prec" aria-label="Expert précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button type="button" class="arches-nav" id="arche-suiv" aria-label="Expert suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
-  <div class="wrap">
+</section>
+
+<div class="fiche" id="fiche" hidden>
+  <div class="fiche-fond" data-ferme></div>
+  <div class="fiche-boite" role="dialog" aria-modal="true" aria-labelledby="v-cadeau">
+    <button type="button" class="fiche-x" data-ferme aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="vedette" id="vedette" aria-live="polite">
       <div class="v-qui"><img id="v-av" alt=""><div><b id="v-nom"></b><span id="v-met"></span></div></div>
       <h3 class="v-cadeau" id="v-cadeau"></h3>
@@ -698,12 +759,14 @@ body.fige .bandeau-mois{visibility:hidden}
       <a class="btn btn-or v-btn" href="#contact"><i data-i="gift"></i><span id="v-btn">Réserver mon mois offert</span></a>
     </div>
   </div>
-</section>
+</div>
 
 <section id="contact">
   <div class="wrap">
     <div class="contact rv">
+      <img class="contact-boite" src="img/box.webp" alt="">
       <h2>Réservez votre mois offert</h2>
+      <p class="contact-choix" id="contact-choix"></p>
       <form id="form" novalidate>
         <label for="f-nom">Votre nom</label>
         <input id="f-nom" name="nom" autocomplete="name" placeholder="Aïcha Koné" required>
@@ -720,17 +783,15 @@ body.fige .bandeau-mois{visibility:hidden}
 </section>
 
 <footer class="fin">
-  <div class="asterisque" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481.89 429.85"> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(139.74 -91.68) rotate(30)"/> </g> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(557.07 280.58) rotate(150)"/> </g> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(455.87 -26.02) rotate(90)"/> </g> </svg></div>
   <div class="neige" id="neige-bas" aria-hidden="true"></div>
-  <div class="wrap" style="position:relative;z-index:2">
-    <div class="pied">
-      <a class="marque" href="https://yelema.ai" target="_blank" rel="noopener"><img src="img/favicon.svg" alt=""><span>Yelema</span></a>
-      <div class="pied-liens">
-        <a class="site" href="mailto:contact@yelema.ai">contact@yelema.ai</a>
-        <a class="site" href="https://yelema.ai" target="_blank" rel="noopener">yelema.ai</a>
-        <a href="https://www.linkedin.com/company/yelemaai/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i data-i="linkedin"></i></a>
-        <a href="https://www.youtube.com/channel/UCCTTWPdFvIE2B7hUmDBp-5Q" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i data-i="youtube"></i></a>
-      </div>
+  <div class="asterisque" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481.89 429.85"><g><rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(139.74 -91.68) rotate(30)"/></g><g><rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(557.07 280.58) rotate(150)"/></g><g><rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(455.87 -26.02) rotate(90)"/></g></svg></div>
+  <div class="pied">
+    <a class="marque" href="https://yelema.ai" target="_blank" rel="noopener"><img src="img/favicon.svg" alt=""><span>Yelema</span></a>
+    <div class="pied-liens">
+      <a class="site" href="mailto:contact@yelema.ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>contact@yelema.ai</span></a>
+      <a class="site" href="https://yelema.ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span>yelema.ai</span></a>
+      <a href="https://www.linkedin.com/company/yelemaai/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i data-i="linkedin"></i></a>
+      <a href="https://www.youtube.com/channel/UCCTTWPdFvIE2B7hUmDBp-5Q" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i data-i="youtube"></i></a>
     </div>
   </div>
 </footer>
@@ -805,7 +866,7 @@ let choix=vk;
 
 // trois séries à la suite pour un défilement sans fin, la carte scannée au centre
 (()=>{const piste=$("gelules"),n=ORDRE.length;
-piste.innerHTML=[0,1,2].map(s=>ORDRE.map(k=>{const x=EXPERTS[k];return `<a class="arche${k===cle?" ici":""}" data-k="${k}" href="${page(k)}"${s===1?"":' aria-hidden="true" tabindex="-1"'}><img loading="lazy" src="${A(`img/arche-${k}.jpg`)}" alt=""><span>${k===cle?"<em>Votre carte</em>":""}<b>${x.p}</b><small>${x.m}</small></span></a>`}).join("")).join("");
+piste.innerHTML=[0,1,2].map(s=>ORDRE.map(k=>{const x=EXPERTS[k];return `<a class="arche${k===cle?" ici":""}" data-k="${k}" href="${page(k)}"${s===1?"":' aria-hidden="true" tabindex="-1"'}>${k==="pere-noel"?"":'<span class="arche-cadeau"><img src="img/box.webp" alt="">Voir son cadeau</span>'}<img loading="lazy" src="${A(`img/arche-${k}.jpg`)}" alt=""><span>${k===cle?"<em>Votre carte</em>":""}<b>${x.p}</b><small>${x.m}</small></span></a>`}).join("")).join("");
 const c=[...piste.children];
 // neige transparente sur la carte scannée : même tirage dans les trois séries, pour que la boucle reste invisible
 let flocons="";for(let k=0;k<30;k++){const gros=k%3===0,t=gros?14+Math.random()*12:4+Math.random()*5,d=6+Math.random()*7;
@@ -871,18 +932,50 @@ icones();
 function neiger(z,nb){let h="";for(let k=0;k<nb;k++){const s=10+Math.random()*18,d=14+Math.random()*16;h+=`<span style="left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${(.3+Math.random()*.6).toFixed(2)};animation-duration:${d}s;animation-delay:-${Math.random()*d}s">${FL.replace("<svg",`<svg style="animation-duration:${8+Math.random()*10}s"`)}</span>`;}z.innerHTML=h;}
 const large=innerWidth>=900;
 neiger($("neige-haut"),large?30:16);neiger($("neige-bas"),large?18:10);
-function guirlande(z){const C=["#FFD25A","#E4765A","#8D68FA","#3DDC84","#FF4D6D","#7FD4FF"],n=large?26:12;
- let h='<svg class="fil" viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="M0 4 Q 125 30 250 4 T 500 4 T 750 4 T 1000 4" fill="none" stroke="#2b5f35" stroke-width="2.5"/></svg><div class="ampoules">';
- for(let k=0;k<n;k++){const x=(k+.5)/n,y=Math.abs(Math.sin(x*Math.PI*4))*18+4;h+=`<b style="--y:${y.toFixed(0)}px;--d:${(k%4)*.4}s;color:${C[k%C.length]};background:${C[k%C.length]}"></b>`}
- z.innerHTML=h+"</div>"}
+/* Guirlande de sapin : des aiguilles le long de festons, boules rouges et dorées, petites lumières chaudes. Tirage fixe (graine) pour un rendu identique à chaque visite. */
+function guirlande(z){const W=Math.max(320,z.clientWidth||innerWidth),H=72,pas=W<600?190:260,n=Math.max(2,Math.round(W/pas)),L=W/n,prof=W<600?16:22;
+ let g=7;const r=()=>{g=(g*16807)%2147483647;return g/2147483647};
+ const y=x=>{const t=(x%L)/L;return 8+prof*Math.sin(Math.PI*t)};
+ const V=["#163f26","#1f5130","#2d6b3c","#3c7d47","#4f9157"],P=V.map(()=>"");
+ for(let x=-6;x<=W+6;x+=2.2){const cy=y(Math.max(0,Math.min(W,x)));
+  for(let k=0;k<5;k++){const a=r()*Math.PI*2,l=7+r()*9,ox=(r()-.5)*6,oy=(r()-.5)*6,c=Math.min(V.length-1,Math.floor(r()*V.length));
+   P[c]+=`M${(x+ox).toFixed(1)} ${(cy+oy).toFixed(1)}l${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l*.75).toFixed(1)}`}}
+ let h=`<svg class="sapin" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="br" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a80"/><stop offset=".45" stop-color="#d91e2b"/><stop offset="1" stop-color="#7a0b14"/></radialGradient><radialGradient id="bo" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f2b632"/><stop offset="1" stop-color="#9a6a08"/></radialGradient><radialGradient id="lum"><stop offset="0" stop-color="#fff6d5"/><stop offset=".35" stop-color="#ffd36b"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient></defs>`;
+ P.forEach((d,k)=>h+=`<path d="${d}" stroke="${V[k]}" stroke-width="${k<2?1.6:1.3}" stroke-linecap="round" fill="none"/>`);
+ // lumières le long des festons
+ let lum="";for(let x=L*.12,k=0;x<W;x+=L/6,k++){const cy=y(x)+3;lum+=`<circle class="lu" style="animation-delay:${((k%5)*.35).toFixed(2)}s" cx="${x.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.5" fill="url(#lum)"/>`}
+ h+=lum;
+ // boules au creux de chaque feston, nœud rouge à chaque attache
+ for(let k=0;k<n;k++){const cx=k*L+L/2,cy=y(cx)+4,or=k%2===1,rb=W<600?8:10;
+  h+=`<g class="boule" style="transform-origin:${cx}px ${cy-4}px;animation-delay:${(k*.4).toFixed(1)}s"><line x1="${cx}" y1="${cy-2}" x2="${cx}" y2="${cy+8}" stroke="#c9a24a" stroke-width="1"/><rect x="${cx-3}" y="${cy+6}" width="6" height="4" rx="1" fill="#d8b55a"/><circle cx="${cx}" cy="${cy+10+rb}" r="${rb}" fill="url(#${or?"bo":"br"})"/><circle cx="${cx-rb*.35}" cy="${cy+10+rb*.65}" r="${rb*.22}" fill="#fff" opacity=".7"/></g>`;
+  if(k>0){const bx=k*L,by=y(bx)+2;h+=`<g transform="translate(${bx} ${by})"><path d="M0 0 C-10 -8 -16 2 -9 5 Z M0 0 C10 -8 16 2 9 5 Z" fill="#c8102e"/><path d="M0 0 L-6 14 M0 0 L6 14" stroke="#c8102e" stroke-width="3" stroke-linecap="round"/><circle r="3" fill="#a00c24"/></g>`}}
+ z.innerHTML=h+"</svg>"}
+let tGuir=0;addEventListener("resize",()=>{clearTimeout(tGuir);tGuir=setTimeout(()=>guirlande($("guirlande-haut")),200)});
 guirlande($("guirlande-haut"));
+/* Musique de Noël avant l'appel : « Vive le vent » (Jingle Bells, J. L. Pierpont 1857, domaine public), jouée en clochettes.
+   Les navigateurs bloquent le son sans geste : elle démarre au premier toucher de la page, s'arrête pendant l'appel, se coupe d'un bouton. */
+const musique=(()=>{let ctx=null,gain=null,minuteur=0,on=false,voulu=true,pas=0;
+ const N={C4:261.6,D4:293.7,E4:329.6,F4:349.2,G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,G5:784};
+ const AIR=[["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",.5],["E5",4],["F5",1],["F5",1],["F5",1.5],["F5",.5],["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5],["E5",1],["D5",1],["D5",1],["E5",1],["D5",2],["G5",2],["E5",1],["E5",1],["E5",2],["E5",1],["E5",1],["E5",2],["E5",1],["G5",1],["C5",1.5],["D5",.5],["E5",4],["F5",1],["F5",1],["F5",1.5],["F5",.5],["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5],["G5",1],["G5",1],["F5",1],["D5",1],["C5",4],[null,4]];
+ N.F5=698.5;
+ const cloche=(f,t)=>{const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o2.type="sine";o.frequency.value=f;o2.frequency.value=f*2.76;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+1.1);
+  const g2=ctx.createGain();g2.gain.value=.25;o.connect(g);o2.connect(g2);g2.connect(g);g.connect(gain);o.start(t);o2.start(t);o.stop(t+1.2);o2.stop(t+1.2)};
+ const jouer=()=>{const b=.3;let t=ctx.currentTime+.05;const lot=AIR.slice(pas,pas+8);
+  lot.forEach(([n,d])=>{if(n)cloche(N[n],t);t+=d*b});pas=(pas+8)%AIR.length;minuteur=setTimeout(jouer,lot.reduce((x,[,d])=>x+d*b,0)*1000)};
+ const start=()=>{if(on||!voulu)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(!gain){gain=ctx.createGain();gain.gain.value=.35;gain.connect(ctx.destination)}ctx.resume();on=true;jouer();maj()}catch(e){}};
+ const stop=()=>{on=false;clearTimeout(minuteur);maj()};
+ const maj=()=>{const b=document.getElementById("ap-musique");if(b){b.setAttribute("aria-pressed",String(on));b.querySelector("span").textContent=on?"Couper la musique":"Musique"}};
+ const premier=()=>{["pointerdown","keydown","touchstart"].forEach(ev=>removeEventListener(ev,premier,true));if(document.getElementById("appel").dataset.etat==="entrant")start()};
+ ["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,premier,{capture:true,once:false}));
+ return{start,stop,basculer:()=>{voulu=!on;on?stop():start()},joue:()=>on}})();
 /* L'appel du Père Noël, dans la page. APPEL : l'adresse de l'appel réel, à poser à la mise en ligne ; vide, l'appel est simulé (sa vidéo, sa voix, ses phrases). */
 const APPEL="";
 (()=>{const ap=$("appel"),v=$("pn-video"),sous=$("ap-sous"),etat=$("ap-etat");let t0=0,tic=0,dit=0,k=0;
  const ENTRANT=["Ho ho ho ! Qui est au téléphone ?","Tu veux une histoire ce soir ?","Tu connais la blague du lutin ?"];
- const DIT=["Ho ho ho ! Bonsoir, c'est le Père Noël.","Comment tu t'appelles, mon petit ?","Quel joli prénom ! Tu as été sage cette année ?","Tu veux une histoire ou une blague ?","Il était une fois, au bord de la lagune, une petite étoile qui avait perdu son chemin…","Ho ho ho ! Elle a retrouvé le traîneau grâce à toi !"];
+ const DIT=["Ho ho ho ! Bonjour, bonjour !","C'est moi, le Père Noël. J'arrive tout droit de mon atelier.","Avec qui ai-je le plaisir de parler ?","Quel joli prénom ! Qu'est-ce qui te ferait plaisir ?","Une histoire, une blague ou ta lettre au Père Noël ?","Il était une fois, au bord de la lagune, une petite étoile qui avait perdu son chemin…"];
  const mm=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
- const decrocher=()=>{if(APPEL){location.href=APPEL;return}
+ const decrocher=()=>{musique.stop();if(APPEL){location.href=APPEL;return}
   ap.dataset.etat="enligne";etat.textContent="En ligne";t0=Date.now();k=0;sous.textContent=DIT[0];
   v.muted=false;v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play()});$("ap-hp").setAttribute("aria-pressed",String(!v.muted));
   clearInterval(tic);tic=setInterval(()=>$("ap-chrono").textContent=mm(Math.floor((Date.now()-t0)/1000)),500);
@@ -891,9 +984,10 @@ const APPEL="";
  const raccrocher=()=>{ap.dataset.etat="fini";etat.textContent="Appel terminé";clearInterval(tic);clearInterval(dit);v.muted=true;sous.textContent=""};
  $("pn-decroche").addEventListener("click",decrocher);$("ap-rappel").addEventListener("click",decrocher);
  
- const grand=on=>{ap.classList.toggle("plein",on);document.body.classList.toggle("fige",on);const b=$("ap-grand");b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"Réduire l'appel":"Agrandir l'appel");b.title=on?"Réduire":"Agrandir"};
+ const grand=on=>{ap.classList.toggle("plein",on);document.body.classList.toggle("fige",on);const b=$("ap-grand");b.setAttribute("aria-pressed",String(on));b.querySelector("span").textContent=on?"Réduire":"Agrandir"};
  $("ap-grand").addEventListener("click",()=>grand(!ap.classList.contains("plein")));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")grand(false)});
+ $("ap-musique").addEventListener("click",e=>{e.stopPropagation();musique.basculer()});
  $("ap-raccroche").addEventListener("click",()=>{grand(false);raccrocher()});
  $("ap-micro").addEventListener("click",e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));b.querySelector("small").textContent=on?"Micro coupé":"Micro"});
  $("ap-hp").addEventListener("click",e=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});e.currentTarget.setAttribute("aria-pressed",String(!v.muted));e.currentTarget.querySelector("small").textContent=v.muted?"Son coupé":"Son"});
@@ -914,14 +1008,18 @@ $("form").addEventListener("submit",e=>{e.preventDefault();const c=$("f-contact"
  else{location.href="mailto:contact@yelema.ai?subject="+encodeURIComponent("Mon mois offert Yelema")+"&body="+encodeURIComponent(`Nom : ${n}\n${canal==="email"?"Email":"Téléphone"} : ${v}\nExpert choisi : ${EXPERTS[choix].p}`);fini()}});
 
 montrer(vk,false);
+const fiche=$("fiche");let dernier=null,tFerme=0;
+const ouvrir=(k,a)=>{clearTimeout(tFerme);montrer(k,false);dernier=a;const r=a.getBoundingClientRect();
+ fiche.style.setProperty("--ox",(r.left+r.width/2)+"px");fiche.style.setProperty("--oy",(r.top+r.height/2)+"px");
+ fiche.hidden=false;document.body.classList.add("fige");requestAnimationFrame(()=>fiche.classList.add("ouverte"));fiche.querySelector(".fiche-x").focus({preventScroll:true});
+ history.replaceState(null,"",`?carte=${cle}${k!==cle?"&expert="+k:""}`)};
+const fermer=()=>{if(fiche.hidden||!fiche.classList.contains("ouverte"))return;fiche.classList.remove("ouverte");document.body.classList.remove("fige");clearTimeout(tFerme);tFerme=setTimeout(()=>{fiche.hidden=true},calme?0:260);if(dernier)dernier.focus({preventScroll:true})};
+fiche.querySelectorAll("[data-ferme]").forEach(x=>x.addEventListener("click",fermer));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fermer()});
+fiche.querySelector(".v-btn").addEventListener("click",e=>{e.preventDefault();fermer();$("contact-choix").textContent=`Avec ${EXPERTS[choix].p}, ${EXPERTS[choix].m}`;setTimeout(()=>{$("contact").scrollIntoView({behavior:calme?"instant":"smooth",block:"center"});$("f-nom").focus({preventScroll:true})},calme?0:280)});
 $("gelules").addEventListener("click",e=>{const a=e.target.closest(".arche");if(!a)return;e.preventDefault();const k=a.dataset.k;
  if(k==="pere-noel"){$("appel").scrollIntoView({behavior:"smooth",block:"center"});return}
- a.scrollIntoView({behavior:calme?"instant":"smooth",inline:"center",block:"nearest"});montrer(k,true);
- history.replaceState(null,"",`?carte=${cle}${k!==cle?"&expert="+k:""}`)});
-/* les flèches du carrousel changent aussi le bloc : l'Expert au centre devient le choix */
-["arche-prec","arche-suiv"].forEach(id=>$(id).addEventListener("click",()=>setTimeout(()=>{const p=$("gelules"),m=p.scrollLeft+p.clientWidth/2;let best=null,d=1e9;
- p.querySelectorAll(".arche").forEach(a=>{const x=Math.abs(a.offsetLeft+a.offsetWidth/2-m);if(x<d){d=x;best=a}});
- if(best&&best.dataset.k!=="pere-noel"&&best.dataset.k!==choix)montrer(best.dataset.k,true)},650)));
+ a.scrollIntoView({behavior:calme?"instant":"smooth",inline:"center",block:"nearest"});ouvrir(k,a)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach((el,k)=>{el.style.transitionDelay=(k%3)*80+"ms";io.observe(el)});
 if(q.has("capture"))document.querySelectorAll(".rv").forEach(el=>el.classList.add("vu"));
