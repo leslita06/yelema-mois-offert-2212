@@ -536,6 +536,55 @@ h3.v-cadeau{display:block;border:0;background:none;padding:0;margin:16px auto 14
 @keyframes decroche{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%{box-shadow:0 0 0 22px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 @media (min-width:900px){.hero .pn-grille{grid-template-columns:1fr 400px}.tel{width:380px}}
 @media (prefers-reduced-motion:reduce){.pn-btn,.tel-decroche,.tel-decroche svg,.tel-pt{animation:none}}
+
+/* === v4 : l'appel dans la page === */
+.scene-pn{text-align:center;padding:26px 0 30px}
+.scene-pn .sur{justify-content:center}
+.scene-pn .pn-h1{font-size:clamp(36px,8.4vw,72px);max-width:16ch;margin:6px auto 12px}
+.scene-pn .pn-lead{margin:0 auto 26px!important;color:#e8e3ff;font-size:clamp(17px,2vw,20px)!important;max-width:34ch!important}
+.appel{position:relative;display:grid;grid-template-columns:1fr;max-width:1000px;margin:0 auto;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#2b1c5c,#170e38);border:2px solid rgba(255,226,154,.35);box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 8px rgba(255,255,255,.04)}
+.ap-video{position:relative;aspect-ratio:5/4;background:#a3121f}
+@media (max-width:899px){.ap-cote{padding-top:16px}.ap-nom{font-size:26px}.ap-cote .ondes{margin:4px 0 6px}.scene-pn{padding-top:8px}.scene-pn .pn-lead{margin-bottom:18px!important}}
+.ap-video video{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.ap-video::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(0deg,rgba(23,14,56,.92),transparent);pointer-events:none}
+.ap-etat{position:absolute;top:16px;left:16px;z-index:2;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:#fff;font-size:14px;font-weight:600;border-radius:999px;padding:8px 14px}
+.ap-sous{position:absolute;left:16px;right:16px;bottom:18px;z-index:2;color:#fff;font-size:clamp(18px,2.4vw,24px);font-weight:700;line-height:1.3;text-shadow:0 2px 10px rgba(0,0,0,.6);transition:opacity .3s}
+.ap-sous.cache{opacity:0}
+.ap-cote{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px 20px 30px;color:#fff}
+.ap-nom{font-size:30px;font-weight:700}
+.ap-ville{font-size:14.5px;color:var(--lav-2)}
+.ap-cote .ondes{margin:8px 0 10px}
+.ap-entrant,.ap-enligne,.ap-fini{display:none;flex-direction:column;align-items:center;gap:10px}
+.appel[data-etat=entrant] .ap-entrant,.appel[data-etat=enligne] .ap-enligne,.appel[data-etat=fini] .ap-fini{display:flex}
+.appel[data-etat=fini] .ondes{visibility:hidden}
+.ap-decroche{width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#22C55E;color:#fff;animation:decroche 1.6s infinite}
+.ap-decroche svg{width:40px;height:40px;animation:sonne 1.6s ease-in-out infinite}
+.ap-entrant b{font-size:19px}
+.ap-gratuit{font-size:13.5px;color:var(--lav-2)}
+.ap-chrono{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;color:#FFE08A}
+.ap-boutons{display:flex;gap:22px;margin-top:6px}
+.ap-b{background:none;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;font:inherit}
+.ap-b .r{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.ap-b svg{width:26px;height:26px}
+.ap-b small{font-size:13px;font-weight:600}
+#ap-micro[aria-pressed=true] .r,#ap-hp[aria-pressed=false] .r{background:#fff;color:var(--nuit)}
+.ap-b.fin-b .r{background:#E5484D}
+.ap-b.fin-b svg{transform:rotate(135deg)}
+.ap-fini b{font-size:22px}
+.ap-fini span{color:var(--lav-2);font-size:15px;margin-bottom:6px}
+.ap-fini .btn{display:inline-flex;padding:0 24px}
+.pn-puces{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.pn-puces span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:9px 15px;font-size:15px;font-weight:600;color:#fff}
+@media (min-width:900px){
+  .appel{grid-template-columns:1.25fr 1fr}
+  .ap-video{aspect-ratio:auto;height:500px}
+  .ap-video video{position:absolute;inset:0}
+  .scene-pn{padding-top:10px}
+  .scene-pn .pn-h1{font-size:62px;margin-bottom:8px}
+  .scene-pn .pn-lead{margin-bottom:20px!important}
+  .ap-cote{padding:40px}
+  .ap-nom{font-size:38px}
+}
 </style>
 </head>
 <body>
@@ -550,26 +599,40 @@ h3.v-cadeau{display:block;border:0;background:none;padding:0;margin:16px auto 14
   <div class="guirlande" id="guirlande-haut" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="nav"><a class="marque" href="https://yelema.ai" target="_blank" rel="noopener" aria-label="Yelema"><img src="img/favicon.svg" alt=""><span>Yelema</span></a><a class="connexion" href="#mois">Mon mois offert</a></nav>
-    <div class="pn-grille" id="pere-noel">
-      <div class="pn-texte">
-        <div class="sur"><b>Joyeux Noël</b>&nbsp;de la part de Yelema</div>
-        <h1 class="t dore pn-h1">Appelez le Père Noël</h1>
-        <p class="pn-lead">Gratuit pendant toutes les fêtes. Des contes, des blagues et ses vœux pour toute la famille.</p>
-        <a class="btn btn-vert pn-btn" id="appel-pn" href="#"><i data-i="phone"></i><span>Appeler le Père Noël</span></a>
-      </div>
-      <div class="pn-scene">
-        <div class="tel" id="tel">
-          <div class="tel-haut"><span class="tel-pt"></span>Appel entrant</div>
-          <div class="tel-visage"><span class="halo"></span><span class="halo b"></span><div class="rond"><video id="pn-video" src="video/pere-noel.mp4" poster="video/pere-noel.jpg" muted loop playsinline autoplay aria-label="Le Père Noël"></video></div></div>
-          <div class="tel-nom">Père Noël</div>
-          <div class="bulle" id="bulle">Ho ho ho ! Qui est au téléphone ?</div>
+    <div class="scene-pn" id="pere-noel">
+      <div class="sur"><b>Joyeux Noël</b>&nbsp;de la part de Yelema</div>
+      <h1 class="t dore pn-h1">Faites rêver vos enfants ce Noël</h1>
+      <p class="pn-lead">Notre Père Noël leur parle au téléphone. Gratuit pendant toutes les fêtes.</p>
+      <div class="appel" id="appel" data-etat="entrant">
+        <div class="ap-video"><video id="pn-video" src="video/pere-noel.mp4" poster="video/pere-noel.jpg" muted loop playsinline autoplay aria-label="Le Père Noël"></video>
+          <div class="ap-etat"><span class="tel-pt"></span><span id="ap-etat">Appel entrant</span></div>
+          <div class="ap-sous" id="ap-sous" aria-live="polite">Ho ho ho ! Qui est au téléphone ?</div>
+        </div>
+        <div class="ap-cote">
+          <div class="ap-nom">Père Noël</div>
+          <div class="ap-ville">Pôle Nord, via Abidjan 🎄</div>
           <div class="ondes" aria-hidden="true"><i style="--d:0s"></i><i style="--d:.15s"></i><i style="--d:.3s"></i><i style="--d:.45s"></i><i style="--d:.6s"></i><i style="--d:.3s"></i><i style="--d:.1s"></i></div>
-          <div class="tel-boutons">
-            <button type="button" class="tel-son" id="pn-son" aria-label="L'entendre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>L'entendre</span></button>
-            <a class="tel-decroche" id="pn-decroche" href="#" aria-label="Appeler le Père Noël"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+          <div class="ap-entrant">
+            <button type="button" class="ap-decroche" id="pn-decroche" aria-label="Appeler le Père Noël"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+            <b>Appeler le Père Noël</b>
+            <span class="ap-gratuit">Appel gratuit, sans inscription</span>
+          </div>
+          <div class="ap-enligne">
+            <div class="ap-chrono" id="ap-chrono">00:00</div>
+            <div class="ap-boutons">
+              <button type="button" class="ap-b" id="ap-micro" aria-pressed="false"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></span><small>Micro</small></button>
+              <button type="button" class="ap-b" id="ap-hp" aria-pressed="true"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span><small>Son</small></button>
+              <button type="button" class="ap-b fin-b" id="ap-raccroche"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><small>Raccrocher</small></button>
+            </div>
+          </div>
+          <div class="ap-fini">
+            <b>Ho ho ho, à bientôt ! 🎄</b>
+            <span>Il vous attend pendant toutes les fêtes.</span>
+            <button type="button" class="btn btn-vert" id="ap-rappel"><svg style="width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Rappeler</span></button>
           </div>
         </div>
       </div>
+      <div class="pn-puces"><span>📖 Des contes à leur prénom</span><span>😄 Des blagues</span><span>✉️ Leur lettre au Père Noël</span></div>
     </div>
   </div>
   <a class="bandeau-mois" href="#mois"><i data-i="gift"></i><span>En janvier : <b>1 mois offert</b> avec votre Expert IA</span><i data-i="arrow-down"></i></a>
@@ -778,14 +841,26 @@ function guirlande(z){const C=["#FFD25A","#E4765A","#8D68FA","#3DDC84","#FF4D6D"
  for(let k=0;k<n;k++){const x=(k+.5)/n,y=Math.abs(Math.sin(x*Math.PI*4))*18+4;h+=`<b style="--y:${y.toFixed(0)}px;--d:${(k%4)*.4}s;color:${C[k%C.length]};background:${C[k%C.length]}"></b>`}
  z.innerHTML=h+"</div>"}
 guirlande($("guirlande-haut"));
-/* Ce que dit le Père Noël, une bulle après l'autre */
-(()=>{const B=["Ho ho ho ! Qui est au téléphone ?","Tu veux une histoire ce soir ?","Tu connais la blague du lutin ?","Raconte-moi ta lettre au Père Noël !","Joyeuses fêtes à toute la famille !"],b=$("bulle");let i=0;
- if(!calme)setInterval(()=>{b.classList.add("cache");setTimeout(()=>{i=(i+1)%B.length;b.textContent=B[i];b.classList.remove("cache")},380)},3200)})();
-/* L'appel du Père Noël : l'adresse à poser à la mise en ligne. */
+/* L'appel du Père Noël, dans la page. APPEL : l'adresse de l'appel réel, à poser à la mise en ligne ; vide, l'appel est simulé (sa vidéo, sa voix, ses phrases). */
 const APPEL="";
-[$("appel-pn"),$("pn-decroche"),...document.querySelectorAll("[data-appel]")].forEach(a=>{if(APPEL)a.href=APPEL;else a.addEventListener("click",e=>{e.preventDefault();const t=$("appel-pn").querySelector("span");t.textContent="L'appel ouvre bientôt ici";$("appel-pn").scrollIntoView({behavior:"smooth",block:"center"})})});
-/* L'entendre : la vidéo du Père Noël avec son son */
-$("pn-son").addEventListener("click",()=>{const v=$("pn-video");v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}$("pn-son").classList.toggle("on",!v.muted);$("pn-son").querySelector("span").textContent=v.muted?"L'entendre":"Couper le son"});
+(()=>{const ap=$("appel"),v=$("pn-video"),sous=$("ap-sous"),etat=$("ap-etat");let t0=0,tic=0,dit=0,k=0;
+ const ENTRANT=["Ho ho ho ! Qui est au téléphone ?","Tu veux une histoire ce soir ?","Tu connais la blague du lutin ?"];
+ const DIT=["Ho ho ho ! Bonsoir, c'est le Père Noël.","Comment tu t'appelles, mon petit ?","Quel joli prénom ! Tu as été sage cette année ?","Tu veux une histoire ou une blague ?","Il était une fois, au bord de la lagune, une petite étoile qui avait perdu son chemin…","Ho ho ho ! Elle a retrouvé le traîneau grâce à toi !"];
+ let i=0;const tourne=setInterval(()=>{if(ap.dataset.etat!=="entrant"||calme)return;sous.classList.add("cache");setTimeout(()=>{i=(i+1)%ENTRANT.length;sous.textContent=ENTRANT[i];sous.classList.remove("cache")},300)},3200);
+ const mm=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+ const decrocher=()=>{if(APPEL){location.href=APPEL;return}
+  ap.dataset.etat="enligne";etat.textContent="En ligne";t0=Date.now();k=0;sous.textContent=DIT[0];
+  v.muted=false;v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play()});$("ap-hp").setAttribute("aria-pressed",String(!v.muted));
+  clearInterval(tic);tic=setInterval(()=>$("ap-chrono").textContent=mm(Math.floor((Date.now()-t0)/1000)),500);
+  clearInterval(dit);dit=setInterval(()=>{k=(k+1)%DIT.length;sous.classList.add("cache");setTimeout(()=>{sous.textContent=DIT[k];sous.classList.remove("cache")},250)},3600);
+  ap.scrollIntoView({behavior:"smooth",block:"center"})};
+ const raccrocher=()=>{ap.dataset.etat="fini";etat.textContent="Appel terminé";clearInterval(tic);clearInterval(dit);v.muted=true;sous.textContent="Ho ho ho, à bientôt !"};
+ $("pn-decroche").addEventListener("click",decrocher);$("ap-rappel").addEventListener("click",decrocher);
+ document.querySelectorAll("[data-appel]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();decrocher()}));
+ $("ap-raccroche").addEventListener("click",raccrocher);
+ $("ap-micro").addEventListener("click",e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));b.querySelector("small").textContent=on?"Micro coupé":"Micro"});
+ $("ap-hp").addEventListener("click",e=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});e.currentTarget.setAttribute("aria-pressed",String(!v.muted));e.currentTarget.querySelector("small").textContent=v.muted?"Son coupé":"Son"});
+})();
 /* Le formulaire : ENVOI reçoit {nom, contact, carte} en POST JSON ; vide, un email part vers contact@yelema.ai. */
 const ENVOI="";
 $("form").addEventListener("submit",e=>{e.preventDefault();const c=$("f-contact"),n=$("f-nom").value.trim(),v=c.value.trim();
