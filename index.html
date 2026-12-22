@@ -445,6 +445,42 @@ h1.t{font-size:clamp(32px,8.6vw,56px)}
   .contact{grid-template-columns:1fr 1fr;gap:48px;padding:44px 48px;align-items:center}
 }
 @media (prefers-reduced-motion:reduce){.guirlande b,.pn-visage .halo,.ondes i{animation:none}}
+
+/* === v2 : Père Noël en tête === */
+.hero .guirlande{position:absolute;left:0;right:0;top:0;z-index:3}
+.hero .nav{padding-top:34px}
+.hero .wrap{position:relative;z-index:2}
+.hero .pn-grille{padding:20px 0 40px}
+.pn-h1{font-size:clamp(40px,9vw,72px);line-height:1;margin-bottom:14px}
+.hero .pn-texte p{font-size:18px;line-height:1.5;color:#e8e3ff;max-width:42ch}
+.hero .puces span{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
+.pn-btn{display:inline-flex;padding:0 26px;font-size:17px;min-height:58px}
+.hero .pn-note{color:var(--lav-2)}
+.pn-scene{order:-1}
+.hero .pn-visage .rond{border-color:#FFE08A}
+.bandeau-mois{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px;background:linear-gradient(180deg,var(--or-1),var(--or-2));color:var(--nuit-2);font-size:16.5px;font-weight:600;text-align:center}
+.bandeau-mois svg{width:20px;height:20px;flex:none}
+.mois{background:#fff;padding:64px 0 24px}
+.vedette{display:grid;gap:22px;align-items:center;background:var(--lilas);border-radius:28px;padding:18px;max-width:980px;margin:0 auto}
+.v-photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/3}
+.v-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.v-qui b{display:block;font-size:26px;color:var(--nuit)}
+.v-qui span{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--violet)}
+.v-cadeau{display:flex;gap:10px;align-items:center;margin:14px 0 16px;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid var(--or-1);font-weight:700;color:var(--nuit);font-size:16.5px}
+.v-cadeau svg{width:22px;height:22px;color:var(--corail);flex:none}
+.v-sait{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-bottom:20px}
+.v-sait li{display:flex;gap:10px;align-items:center;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.v-sait .ic{width:36px;height:36px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none;color:var(--violet)}
+.v-sait .ic svg{width:19px;height:19px}
+.v-texte .btn{display:inline-flex;padding:0 24px}
+.fin-mini{padding:34px 0 26px}
+@media (min-width:900px){
+  .hero .pn-grille{grid-template-columns:1fr 380px;padding:40px 0 70px}
+  .pn-scene{order:0}
+  .vedette{grid-template-columns:360px 1fr;gap:40px;padding:22px 40px 22px 22px}
+  .v-photo{aspect-ratio:3/4}
+}
+@media (max-width:420px){.v-sait{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -454,44 +490,50 @@ h1.t{font-size:clamp(32px,8.6vw,56px)}
 </defs></svg>
 
 <header class="hero">
-  <div class="ruban-rouge" aria-hidden="true"><img src="img/ruban-rouge.webp" alt="" width="2000" height="1125"></div>
   <div class="asterisque" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481.89 429.85"> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(139.74 -91.68) rotate(30)"/> </g> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(557.07 280.58) rotate(150)"/> </g> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(455.87 -26.02) rotate(90)"/> </g> </svg></div>
   <div class="neige" id="neige-haut" aria-hidden="true"></div>
+  <div class="guirlande" id="guirlande-haut" aria-hidden="true"></div>
   <div class="wrap">
-    <nav class="nav"><a class="marque" href="https://yelema.ai" target="_blank" rel="noopener" aria-label="Yelema"><img src="img/favicon.svg" alt=""><span>Yelema</span></a><a class="connexion" href="#contact">Mon mois offert</a></nav>
-    <div class="hero-grille">
-      <div class="scene">
-        <div class="carte" id="carte" role="button" tabindex="0" aria-label="Retourner la carte"><div class="tourne"><div class="recto" id="recto"></div><div class="verso" id="verso"></div></div></div>
-        <button type="button" class="indice" id="b-retourner"><i data-i="gift"></i><span id="t-retourner">Voir mon cadeau</span></button>
+    <nav class="nav"><a class="marque" href="https://yelema.ai" target="_blank" rel="noopener" aria-label="Yelema"><img src="img/favicon.svg" alt=""><span>Yelema</span></a><a class="connexion" href="#mois">Mon mois offert</a></nav>
+    <div class="pn-grille" id="pere-noel">
+      <div class="pn-texte">
+        <div class="sur"><b>Joyeux Noël</b>&nbsp;et bonnes fêtes</div>
+        <h1 class="t dore pn-h1">Appelez le Père Noël</h1>
+        <p>Pendant toutes les fêtes, il raconte des contes à vos enfants, fait des blagues, répond à leur lettre et souhaite de belles fêtes à toute la famille. Gratuit, sans inscription.</p>
+        <div class="puces"><span>📖 Des contes</span><span>😄 Des blagues</span><span>✉️ La lettre au Père Noël</span><span>🎄 Les vœux</span></div>
+        <a class="btn btn-or pn-btn" id="appel-pn" href="#"><i data-i="phone"></i><span>Appeler le Père Noël</span></a>
+        <p class="pn-note">On peut l'interrompre, couper le son ou raccrocher quand on veut.</p>
       </div>
-      <div class="texte">
-        <div class="sur" id="sur"></div>
-        <div class="offre" id="offre"><i data-i="gift"></i><span><span class="gros">1 mois offert</span><small>à partir de début janvier 2027</small></span></div>
-        <h1 class="t dore" id="titre"></h1>
-        <div class="actions">
-          <a class="btn btn-or" href="#contact"><i data-i="gift"></i><span>Mon mois offert</span></a>
-          <a class="btn btn-ligne" href="#pere-noel"><i data-i="phone"></i><span>Le Père Noël</span></a>
+      <div class="pn-scene">
+        <div class="pn-visage">
+          <span class="halo"></span><span class="halo b"></span>
+          <div class="rond"><video src="video/pere-noel.mp4" poster="video/pere-noel.jpg" muted loop playsinline autoplay aria-label="Le Père Noël"></video></div>
+          <div class="bulle" id="bulle">Ho ho ho ! Qui est au téléphone ?</div>
         </div>
-        <p class="ecrire-nous">Ou écrivez-nous : <a href="mailto:contact@yelema.ai">contact@yelema.ai</a></p>
+        <div class="ondes" aria-hidden="true"><i style="--d:0s"></i><i style="--d:.15s"></i><i style="--d:.3s"></i><i style="--d:.45s"></i><i style="--d:.6s"></i><i style="--d:.3s"></i><i style="--d:.1s"></i></div>
       </div>
     </div>
   </div>
+  <a class="bandeau-mois" href="#mois"><i data-i="gift"></i><span>Et à partir de janvier : <b>1 mois offert</b> avec votre Expert IA</span><i data-i="arrow-down"></i></a>
 </header>
 
-
-<section>
+<section id="mois" class="mois">
   <div class="wrap">
-    <div class="equipe-tete cadeau-tete rv"><div class="etiquette">Votre mois offert</div><h2 id="prepare-t"></h2></div>
-    <figure class="apercu-cadeau rv"><img id="apercu-img" alt="" loading="lazy"><img class="boite" id="boite" alt=""><figcaption>Exemple illustratif de réalisation</figcaption></figure>
-    <h3 class="sous-cadeau rv" id="sous-cadeau"></h3>
-    <div class="cadeaux" id="cadeaux"></div>
-    <div class="plus rv" id="plus"><h3 id="plus-t"></h3><ul id="plus-l"></ul></div>
+    <div class="equipe-tete rv"><div class="etiquette">Votre cadeau de janvier</div><h2 id="mois-t"></h2><p id="mois-s"></p></div>
+    <div class="vedette rv" id="vedette">
+      <div class="v-photo"><span class="badge-offert">🎁 1 mois offert</span><img id="v-img" alt=""></div>
+      <div class="v-texte">
+        <div class="v-qui"><b id="v-nom"></b><span id="v-met"></span></div>
+        <p class="v-cadeau"><i data-i="gift"></i><span id="v-cadeau"></span></p>
+        <ul class="v-sait" id="v-sait"></ul>
+        <a class="btn btn-or" href="#contact"><i data-i="gift"></i><span>Je veux mon mois offert</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="equipe-ia">
-  <div class="guirlande" id="guirlande" aria-hidden="true"></div>
-  <div class="equipe-tete rv"><h2>Un mois offert avec chacun</h2><p>à partir de début janvier 2027</p></div>
+  <div class="equipe-tete rv"><h2>Un mois offert avec chacun de nos Experts IA</h2><p>à partir de début janvier 2027</p></div>
   <div class="arches-cadre">
     <div class="arches" id="gelules"></div>
     <button type="button" class="arches-nav" id="arche-prec" aria-label="Expert précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -499,29 +541,6 @@ h1.t{font-size:clamp(32px,8.6vw,56px)}
   </div>
 </section>
 
-
-<section class="pn-appel" id="pere-noel">
-  <div class="guirlande" id="guirlande-pn" aria-hidden="true"></div>
-  <div class="neige" id="neige-pn" aria-hidden="true"></div>
-  <div class="wrap pn-grille" style="position:relative;z-index:2">
-    <div>
-      <div class="pn-visage">
-        <span class="halo"></span><span class="halo b"></span>
-        <div class="rond"><video src="video/pere-noel.mp4" poster="video/pere-noel.jpg" muted loop playsinline autoplay aria-label="Le Père Noël"></video></div>
-        <div class="bulle" id="bulle">Ho ho ho ! Qui est au téléphone ?</div>
-      </div>
-      <div class="ondes" aria-hidden="true"><i style="--d:0s"></i><i style="--d:.15s"></i><i style="--d:.3s"></i><i style="--d:.45s"></i><i style="--d:.6s"></i><i style="--d:.3s"></i><i style="--d:.1s"></i></div>
-    </div>
-    <div class="pn-texte">
-      <div class="sur"><b>En attendant</b>&nbsp;pendant toutes les fêtes</div>
-      <h2>Le Père Noël est là. Appelez-le !</h2>
-      <p>Il parle, il rit, il raconte des contes à vos enfants, il répond à leur lettre et souhaite de belles fêtes à toute la famille. Gratuit, sans inscription.</p>
-      <div class="puces"><span>📖 Des contes</span><span>😄 Des blagues</span><span>✉️ La lettre au Père Noël</span><span>🎄 Les vœux de fêtes</span><span>👧 Pour les enfants</span></div>
-      <a class="btn btn-blanc" id="appel-pn" href="#"><i data-i="phone"></i><span>Appeler le Père Noël</span></a>
-      <p class="pn-note">Vous pouvez l'interrompre, couper le son ou raccrocher quand vous voulez.</p>
-    </div>
-  </div>
-</section>
 
 <section id="contact">
   <div class="wrap">
@@ -544,29 +563,22 @@ h1.t{font-size:clamp(32px,8.6vw,56px)}
   </div>
 </section>
 
-<footer class="fin">
-  <div class="asterisque" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481.89 429.85"> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(139.74 -91.68) rotate(30)"/> </g> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(557.07 280.58) rotate(150)"/> </g> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(455.87 -26.02) rotate(90)"/> </g> </svg></div>
+<footer class="fin fin-mini">
   <div class="neige" id="neige-bas" aria-hidden="true"></div>
   <div class="wrap" style="position:relative;z-index:2">
-    <div class="sur rv" style="justify-content:center"><b>Joyeux Noël et bonne année 2027</b></div>
-    <div class="fin-qui rv"><img id="fin-av" alt=""><h2 class="t dore" id="fin-t"></h2></div>
-    <div class="actions rv" id="actions-fin">
-      <a class="btn btn-or" href="#contact"><i data-i="gift"></i><span>Mon mois offert</span></a>
-      <a class="btn btn-ligne" href="#pere-noel"><i data-i="phone"></i><span>Le Père Noël</span></a>
-    </div>
     <div class="pied">
       <a class="marque" href="https://yelema.ai" target="_blank" rel="noopener"><img src="img/favicon.svg" alt=""><span>Yelema</span></a>
       <div class="pied-liens">
+        <a class="site" href="mailto:contact@yelema.ai">contact@yelema.ai</a>
         <a class="site" href="https://yelema.ai" target="_blank" rel="noopener">yelema.ai</a>
         <a href="https://www.linkedin.com/company/yelemaai/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i data-i="linkedin"></i></a>
         <a href="https://www.youtube.com/channel/UCCTTWPdFvIE2B7hUmDBp-5Q" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i data-i="youtube"></i></a>
       </div>
     </div>
-    <div class="pied-bas"><span>Yelema, des Experts IA pour les entreprises d'Afrique de l'Ouest. Abidjan.</span><span><a href="mailto:contact@yelema.ai">contact@yelema.ai</a></span><span>© 2026 Yelema</span></div>
+    <div class="pied-bas"><span>Joyeux Noël et bonne année 2027</span><span>© 2026 Yelema</span></div>
   </div>
 </footer>
 
-<div class="collante" id="collante"><a class="btn btn-or" href="#contact"><i data-i="gift"></i><span>Mon mois offert</span></a><a class="btn btn-ligne" href="#pere-noel"><i data-i="phone"></i><span>Père Noël</span></a></div>
 
 <script>
 const ICONES={"clapperboard": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m12.296 3.464 3.02 3.956\" /> <path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\" /> <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" /> <path d=\"m6.18 5.276 3.1 3.899\" /> </svg>", "dumbbell": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z\" /> <path d=\"m2.5 21.5 1.4-1.4\" /> <path d=\"m20.1 3.9 1.4-1.4\" /> <path d=\"M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z\" /> <path d=\"m9.6 14.4 4.8-4.8\" /> </svg>", "brain": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 18V5\" /> <path d=\"M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4\" /> <path d=\"M17.707 6.294A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294\" /> <path d=\"M17.996 5.125a4 4 0 0 1 2.526 5.77\" /> <path d=\"M18 18a4 4 0 0 0 2-7.465\" /> <path d=\"M19.967 17.482a4 4 0 1 1-7.967.517 4 4 0 1 1-7.967-.517\" /> <path d=\"M6 18a4 4 0 0 1-2-7.465\" /> <path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\" /> </svg>", "compass": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" /> </svg>", "refresh-cw": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" /> </svg>", "utensils": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\" /> <path d=\"M7 2v20\" /> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7\" /> </svg>", "landmark": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 18v-7\" /> <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" /> <path d=\"M14 18v-7\" /> <path d=\"M18 18v-7\" /> <path d=\"M3 22h18\" /> <path d=\"M6 18v-7\" /> </svg>", "qr-code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /> <rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /> <path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /> <path d=\"M21 21v.01\" /> <path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /> <path d=\"M3 12h.01\" /> <path d=\"M12 3h.01\" /> <path d=\"M12 16v.01\" /> <path d=\"M16 12h1\" /> <path d=\"M21 12v.01\" /> <path d=\"M12 21v-1\" /> </svg>", "flag": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" /> </svg>", "mail": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /> <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" /> </svg>", "target": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" /> </svg>", "linkedin": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z\" /> <rect width=\"4\" height=\"12\" x=\"2\" y=\"9\" /> <circle cx=\"4\" cy=\"4\" r=\"2\" /> </svg>", "pencil": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /> <path d=\"m15 5 4 4\" /> </svg>", "play": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /> </svg>", "briefcase": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" /> </svg>", "arrow-right": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M5 12h14\" /> <path d=\"m12 5 7 7-7 7\" /> </svg>", "calendar-days": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" /> <path d=\"M8 13h.01\" /> <path d=\"M12 13h.01\" /> <path d=\"M16 13h.01\" /> <path d=\"M8 17h.01\" /> <path d=\"M12 17h.01\" /> <path d=\"M16 17h.01\" /> </svg>", "mic": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 19v3\" /> <path d=\"M19 10v2a7 7 0 0 1-14 0v-2\" /> <rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\" /> </svg>", "book-open": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5v16\" /> <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" /> </svg>", "star": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\" /> </svg>", "check": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 6 9 17l-5-5\" /> </svg>", "youtube": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17\" /> <path d=\"m10 15 5-3-5-3z\" /> </svg>", "zap": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" /> </svg>", "gift": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" /> </svg>", "megaphone": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\" /> <path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\" /> <path d=\"M8 6v8\" /> </svg>", "snowflake": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m10 20-1.25-2.5L6 18\" /> <path d=\"M10 4 8.75 6.5 6 6\" /> <path d=\"m14 20 1.25-2.5L18 18\" /> <path d=\"m14 4 1.25 2.5L18 6\" /> <path d=\"m17 21-3-6h-4\" /> <path d=\"m17 3-3 6 1.5 3\" /> <path d=\"M2 12h6.5L10 9\" /> <path d=\"m20 10-1.5 2 1.5 2\" /> <path d=\"M22 12h-6.5L14 15\" /> <path d=\"m4 10 1.5 2L4 14\" /> <path d=\"m7 21 3-6-1.5-3\" /> <path d=\"m7 3 3 6h4\" /> </svg>", "repeat": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" /> </svg>", "arrow-down": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 5v14\" /> <path d=\"m19 12-7 7-7-7\" /> </svg>", "sparkles": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" /> </svg>", "handshake": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" /> </svg>", "scale": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 3v18\" /> <path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\" /> <path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\" /> <path d=\"M7 21h10\" /> </svg>", "search": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m21 21-4.34-4.34\" /> <circle cx=\"11\" cy=\"11\" r=\"8\" /> </svg>", "message-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\" /> </svg>", "clock-3": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 6v6h4\" /> </svg>", "globe": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /> <path d=\"M2 12h20\" /> </svg>", "file-text": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /> <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /> <path d=\"M10 9H8\" /> <path d=\"M16 13H8\" /> <path d=\"M16 17H8\" /> </svg>", "trending-up": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M16 7h6v6\" /> <path d=\"m22 7-8.5 8.5-5-5L2 17\" /> </svg>", "user-round": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" /> </svg>", "monitor-smartphone": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M10 14v4\" /> <path d=\"M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7\" /> <path d=\"M7 18h4\" /> <rect x=\"15\" y=\"9\" width=\"7\" height=\"12\" rx=\"2\" /> </svg>", "phone": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\" /> </svg>", "shuffle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18 14 4 4-4 4\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\" /> <path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\" /> <path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\" /> </svg>", "settings-2": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M14 17H5\" /> <path d=\"M19 7h-9\" /> <circle cx=\"17\" cy=\"17\" r=\"3\" /> <circle cx=\"7\" cy=\"7\" r=\"3\" /> </svg>", "palette": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /> <circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /> <circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" /> </svg>", "shield-check": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /> <path d=\"m9 12 2 2 4-4\" /> </svg>", "users-round": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M18 21a8 8 0 0 0-16 0\" /> <circle cx=\"10\" cy=\"8\" r=\"5\" /> <path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\" /> </svg>"};
@@ -616,36 +628,22 @@ document.title=pn?"Appelez le Père Noël | Yelema":`Votre mois offert avec ${no
 
 const FL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2v20m8-10 2-2m-2 2 2 2M2 12l2-2m-2 2 2 2m8-10-2-2m2 2 2-2m-2 18-2 2m2-2 2 2M4.9 4.9l14.2 14.2m0-14.2L4.9 19.1"/></svg>';
 
-// la carte, recto comme celle du coffret
-$("recto").innerHTML=`<video src="video/${cle}.mp4" poster="video/${cle}.jpg" muted loop playsinline preload="auto" aria-label="${nom}, ${E.met}"></video>`;
-// la vidéo tourne en boucle, sans le son ; image fixe si l'utilisateur limite les animations
-if(!calme){const v=$("recto").firstElementChild;v.muted=true;v.autoplay=true;v.play().catch(()=>{})}
-$("verso").innerHTML=`<img src="${A(`card/back-${cle}.jpg`)}" alt="Votre cadeau : ${E.titre}">`;
-const carte=$("carte"), libelle=()=>{const t=document.getElementById("t-retourner");if(t)t.textContent=carte.classList.contains("retournee")?"Voir la carte":"Voir mon cadeau"}, retourner=()=>{carte.classList.toggle("retournee");libelle()};
-carte.addEventListener("click",retourner);
-carte.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();retourner();}});
-$("b-retourner").addEventListener("click",retourner);
-if(!calme) setTimeout(()=>{carte.classList.add("retournee");libelle();setTimeout(()=>{carte.classList.remove("retournee");libelle()},2800);},5400);
-
-$("sur").innerHTML=`<b>${E.p}</b>&nbsp;${E.m}`;
-$("titre").textContent=E.titre;
-$("prepare-t").textContent=E.titre;
-const PLUS={
-  djeneba:["Les comptes rendus de vos réunions","Le suivi des décisions et des relances","Votre agenda et vos priorités de la semaine","Le tableau de bord de la direction","La préparation de vos comités"],
-  koffi:["Votre charte graphique","Vos visuels pour les réseaux","Vos supports imprimés et affiches","Vos présentations","Vos pages web et landing pages"],
-  fatima:["Votre calendrier éditorial","Vos campagnes de lancement","Vos newsletters","Votre fiche Google","La mesure de vos résultats"],
-  kouassi:["Vos propositions commerciales","Vos relances clients","Votre pitch et les réponses aux objections","Le suivi de vos ventes","La veille de vos concurrents"],
-  adjoua:["Le tri des candidatures","La préparation des entretiens","Vos offres d'embauche","L'intégration des nouveaux","Votre plan de recrutement de l'année"]
+const SAIT={
+  djeneba:[["compass","Votre bilan de l'année"],["file-text","Les comptes rendus de réunion"],["check","Le suivi des décisions"],["calendar-days","Votre agenda et vos priorités"],["trending-up","Le tableau de bord de direction"]],
+  koffi:[["user-round","Votre page de dirigeant"],["palette","Votre charte graphique"],["sparkles","Vos visuels pour les réseaux"],["file-text","Vos affiches et supports imprimés"],["play","Vos petites vidéos animées"]],
+  fatima:[["search","L'audit de vos réseaux"],["calendar-days","Votre calendrier de publications"],["palette","Vos flyers et visuels"],["play","Vos vidéos courtes"],["trending-up","La mesure de vos résultats"]],
+  kouassi:[["megaphone","Votre pitch commercial"],["mail","Vos messages d'approche"],["file-text","Vos propositions commerciales"],["repeat","Vos relances"],["trending-up","Le suivi de vos ventes"]],
+  adjoua:[["megaphone","Les annonces par canal"],["file-text","La fiche de poste et l'annonce"],["users-round","Le tri des candidatures"],["message-circle","Les entretiens"],["handshake","L'arrivée du nouveau"]]
 };
-if(pn){$("offre").style.display="none";$("plus").style.display="none";document.querySelector(".cadeau-tete .etiquette").textContent="Pendant les fêtes";
- $("titre").textContent="Appelez le Père Noël pendant les fêtes";$("prepare-t").textContent="Appelez le Père Noël pendant les fêtes";}
-else{$("plus-t").textContent=`Et bien plus pendant votre mois offert : ${E.p} ${E.f?"est une Experte":"est un Expert"} ${E.met.toLowerCase()==="recrutement"?"du recrutement":E.met.toLowerCase()==="direction"?"de la direction":"du "+E.met.toLowerCase()}`;
- $("plus-l").innerHTML=PLUS[cle].map(t=>`<li>${t}</li>`).join("");}
-$("apercu-img").src=A(`gift/${cle}.jpg`);
-$("apercu-img").alt=`Exemple illustratif de réalisation : ${E.titre}`;
-$("boite").src=A("img/box.webp");
-$("sous-cadeau").textContent=pn?"Ce que le Père Noël prépare":`Ce que ${E.p} vous prépare`;
-$("cadeaux").innerHTML=E.cadeaux.map(([i,t,d])=>`<div class="cadeau rv"><span class="points"><i></i><i></i><i></i></span><div class="ic"><i data-i="${i}"></i></div><h3>${t}</h3><p>${d}</p></div>`).join("");
+const METIER={djeneba:"de la direction",koffi:"du design",fatima:"du marketing",kouassi:"du commercial",adjoua:"du recrutement"};
+const vk=pn?"djeneba":cle, V=EXPERTS[vk];
+$("mois-t").textContent=pn?"Un mois offert avec nos Experts IA":`Un mois offert avec ${V.p}`;
+$("mois-s").textContent=pn?"À partir de début janvier 2027, un Expert IA travaille pour votre entreprise.":`${V.f?"Experte":"Expert"} IA ${METIER[vk]}, ${V.f?"elle":"il"} travaille pour votre entreprise à partir de début janvier 2027.`;
+$("v-img").src=A(`img/arche-${vk}.jpg`);$("v-img").alt=V.p;
+$("v-nom").textContent=V.p;$("v-met").textContent=V.m;
+$("v-cadeau").textContent=V.titre;
+$("v-sait").innerHTML=SAIT[vk].map(([i,t])=>`<li><span class="ic"><i data-i="${i}"></i></span>${t}</li>`).join("");
+if(pn)$("vedette").style.display="none";
 
 // trois séries à la suite pour un défilement sans fin, la carte scannée au centre
 (()=>{const piste=$("gelules"),n=ORDRE.length;
@@ -707,19 +705,18 @@ setInterval(()=>{if(!calme&&vu&&!survol&&!document.hidden&&!piste.contains(docum
 
 const ATOUTS=[["zap","Il prend les devants","Il relance, prépare et vous rend compte, sans attendre qu'on lui écrive."],["brain","Il connaît votre entreprise","Il garde la mémoire de vos clients, vos prix, votre historique."],["message-circle","Il travaille là où vous êtes","Telegram, Slack, Teams, e-mail ou votre espace web, par écrit ou à la voix, branché à plus de 3 000 outils."]];
 
-$("fin-t").textContent=pn?"Le Père Noël vous attend":`${E.p} vous attend en janvier`;
-$("fin-av").src=A(`img/avatar-${cle}.jpg`);
+
 
 document.querySelectorAll("i[data-i]").forEach(el=>{const s=ICONES[el.dataset.i]; if(s) el.outerHTML=s.replace("<svg",'<svg class="i" aria-hidden="true"');});
 
 function neiger(z,nb){let h="";for(let k=0;k<nb;k++){const s=10+Math.random()*18,d=14+Math.random()*16;h+=`<span style="left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${(.3+Math.random()*.6).toFixed(2)};animation-duration:${d}s;animation-delay:-${Math.random()*d}s">${FL.replace("<svg",`<svg style="animation-duration:${8+Math.random()*10}s"`)}</span>`;}z.innerHTML=h;}
 const large=innerWidth>=900;
-neiger($("neige-haut"),large?30:16);neiger($("neige-bas"),large?18:10);neiger($("neige-pn"),large?16:8);
+neiger($("neige-haut"),large?30:16);neiger($("neige-bas"),large?18:10);
 function guirlande(z){const C=["#FFD25A","#E4765A","#8D68FA","#3DDC84","#FF4D6D","#7FD4FF"],n=large?26:12;
  let h='<svg class="fil" viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="M0 4 Q 125 30 250 4 T 500 4 T 750 4 T 1000 4" fill="none" stroke="#2b5f35" stroke-width="2.5"/></svg><div class="ampoules">';
  for(let k=0;k<n;k++){const x=(k+.5)/n,y=Math.abs(Math.sin(x*Math.PI*4))*18+4;h+=`<b style="--y:${y.toFixed(0)}px;--d:${(k%4)*.4}s;color:${C[k%C.length]};background:${C[k%C.length]}"></b>`}
  z.innerHTML=h+"</div>"}
-guirlande($("guirlande"));guirlande($("guirlande-pn"));
+guirlande($("guirlande-haut"));
 /* Ce que dit le Père Noël, une bulle après l'autre */
 (()=>{const B=["Ho ho ho ! Qui est au téléphone ?","Tu veux une histoire ce soir ?","Tu connais la blague du lutin ?","Raconte-moi ta lettre au Père Noël !","Joyeuses fêtes à toute la famille !"],b=$("bulle");let i=0;
  if(!calme)setInterval(()=>{b.classList.add("cache");setTimeout(()=>{i=(i+1)%B.length;b.textContent=B[i];b.classList.remove("cache")},380)},3200)})();
@@ -737,13 +734,8 @@ $("form").addEventListener("submit",e=>{e.preventDefault();const c=$("f-contact"
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach((el,k)=>{el.style.transitionDelay=(k%3)*80+"ms";io.observe(el)});
-if(q.has("capture"))$("collante").style.display="none";
 if(q.has("capture"))document.querySelectorAll(".rv").forEach(el=>el.classList.add("vu"));
 
-(function(){const b=document.querySelector(".hero .actions"),c=$("collante"),fin=$("actions-fin");let haut=true,bas=false;
- const maj=()=>c.classList.toggle("on",!haut&&!bas);
- new IntersectionObserver(es=>{haut=es[0].isIntersecting||es[0].boundingClientRect.top>0;maj();}).observe(b);
- new IntersectionObserver(es=>{bas=es[0].isIntersecting;maj();}).observe(fin);})();
 (function(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())n.nodeValue=n.nodeValue.replace(/ ([:;?!»])/g," $1").replace(/« /g,"« ").replace(/(\d) (\d{3})/g,"$1 $2");})();
 </script>
 </body>
