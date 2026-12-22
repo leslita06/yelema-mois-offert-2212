@@ -574,7 +574,7 @@ h3.v-cadeau{display:block;border:0;background:none;padding:0;margin:16px auto 14
 .appel.plein .ap-video{aspect-ratio:auto;height:auto;min-height:0}
 .appel.plein .ap-video video{position:absolute;inset:0}
 .appel.plein .ap-cote{padding:14px 16px 26px}
-.appel.plein .ap-nom,.appel.plein .ap-ville{display:none}
+.appel.plein .ap-ville{display:none}
 @media (min-width:900px){.appel.plein{grid-template-columns:1.6fr 1fr;grid-template-rows:1fr}.appel.plein .ap-nom,.appel.plein .ap-ville{display:block}}
 body.fige{overflow:hidden}
 body.fige-appel .hero{position:relative;z-index:2000}
@@ -689,7 +689,7 @@ body.fige-appel .hero{position:relative;z-index:2000}
 .ap-musique[aria-pressed=true]{color:#fff}
 
 /* === v8 === */
-.ap-coin{position:absolute;top:14px;right:14px;z-index:3;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.35)}
+.ap-coin{position:absolute;top:14px;right:14px;z-index:3;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
 .ap-outils:empty{display:none}
 .ap-cote{position:relative}
 .ap-musique{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);min-height:36px;font-size:12.5px;padding:0 10px;opacity:.85;white-space:nowrap}
@@ -702,6 +702,19 @@ body.fige-appel .hero{position:relative;z-index:2000}
 .sous-fete{margin:6px 0 0;font-size:18px;color:var(--violet);font-weight:600}
 .mois .equipe-tete{text-align:center}
 @media (prefers-reduced-motion:reduce){.titre-fete img{animation:none}}
+
+/* === indicatif === */
+#form{position:relative}
+.tel-ligne{display:none;position:relative}
+.champ-contact{display:flex;gap:8px;align-items:stretch}
+.champ-contact #f-contact{flex:1;min-width:0;margin:0}
+#form.avec-indic .tel-ligne{display:block;flex:none;width:104px}
+.indic{width:100%;min-height:50px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 10px 0 14px;border:1px solid var(--line);border-radius:14px;background:#f4f1fb;font-family:inherit;font-size:16px;font-weight:600;color:var(--nuit);cursor:pointer}
+.indic svg{width:16px;height:16px}
+.indic-liste{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:240px;max-height:260px;overflow:auto;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(54,38,106,.18)}
+.indic-liste li{display:flex;gap:10px;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;cursor:pointer;font-size:15px}
+.indic-liste li b{min-width:48px;color:var(--nuit)}
+.indic-liste li:hover,.indic-liste li[aria-selected]{background:#f1eefb}
 </style>
 </head>
 <body>
@@ -723,9 +736,10 @@ body.fige-appel .hero{position:relative;z-index:2000}
         <div class="ap-video"><video id="pn-video" src="video/pere-noel.mp4" poster="video/pere-noel.jpg" muted loop playsinline autoplay aria-label="Le Père Noël"></video>
           <div class="ap-etat"><span class="tel-pt"></span><span id="ap-etat">Appel entrant</span></div>
           <div class="ap-sous" id="ap-sous" aria-live="polite"></div>
-          <button type="button" class="ap-outil ap-coin" id="ap-grand" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Agrandir</span></button>
+          
         </div>
         <div class="ap-cote">
+          <button type="button" class="ap-outil ap-coin" id="ap-grand" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Agrandir</span></button>
           <div class="ap-nom">Père Noël</div>
           <div class="ap-ville">Je suis là pour vous faire passer de belles fêtes !</div>
           <div class="ondes" aria-hidden="true"><i style="--d:0s"></i><i style="--d:.15s"></i><i style="--d:.3s"></i><i style="--d:.45s"></i><i style="--d:.6s"></i><i style="--d:.3s"></i><i style="--d:.1s"></i></div>
@@ -792,7 +806,8 @@ body.fige-appel .hero{position:relative;z-index:2000}
           <button type="button" role="radio" aria-checked="true" data-canal="email">Email</button>
           <button type="button" role="radio" aria-checked="false" data-canal="telephone">Téléphone</button>
         </div>
-        <input id="f-contact" name="contact" type="email" autocomplete="email" placeholder="aicha@entreprise.ci" aria-label="Votre email" required>
+        <div class="champ-contact"><div class="tel-ligne" id="tel-ligne"><button type="button" class="indic" id="indic" aria-haspopup="listbox" aria-expanded="false"><span id="indic-v">+225</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><ul class="indic-liste" id="indic-liste" role="listbox" hidden></ul></div>
+        <input id="f-contact" name="contact" type="email" autocomplete="email" placeholder="aicha@entreprise.ci" aria-label="Votre email" required></div>
         <button type="submit" class="btn btn-or"><i data-i="gift"></i><span>Réserver</span></button>
         <div class="merci" id="merci">Merci ! On vous contacte début janvier. Joyeux Noël 🎄</div>
       </form>
@@ -809,7 +824,6 @@ body.fige-appel .hero{position:relative;z-index:2000}
       <a class="site" href="mailto:contact@yelema.ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span>contact@yelema.ai</span></a>
       <a class="site" href="https://yelema.ai" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg><span>yelema.ai</span></a>
       <a href="https://www.linkedin.com/company/yelemaai/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i data-i="linkedin"></i></a>
-      <a href="https://www.youtube.com/channel/UCCTTWPdFvIE2B7hUmDBp-5Q" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i data-i="youtube"></i></a>
     </div>
   </div>
 </footer>
@@ -874,7 +888,7 @@ const METIER={djeneba:"de la direction",koffi:"du design",fatima:"du marketing",
 const vk=pn?"djeneba":cle, V=EXPERTS[vk];
 function montrer(k,anime){if(!SAIT[k])return;const V=EXPERTS[k],b=$("vedette");
  const poser=()=>{$("v-img").src=A(`gift/${k}.jpg`);$("v-img").alt=`Exemple de réalisation : ${V.titre}`;$("v-av").src=A(`img/avatar-${k}.jpg`);
-  $("v-nom").textContent=V.p;$("v-met").textContent=V.m;$("v-cadeau").textContent=V.titre;$("v-btn").textContent=`Réserver mon mois avec ${V.p}`;
+  $("v-nom").textContent=V.p;$("v-met").textContent=V.m;$("v-cadeau").textContent=V.titre;$("v-btn").textContent=`Réservez mon mois d'essai avec ${V.p}`;
   $("v-sait").innerHTML=SAIT[k].map(([i,t],n)=>`<li style="--n:${n}"><span class="ic"><i data-i="${i}"></i></span><span>${t}</span></li>`).join("");
   if(typeof ICONES!=="undefined")icones(b);document.documentElement.style.setProperty("--cv",V.c);
   document.querySelectorAll("#gelules .arche").forEach(a=>a.classList.toggle("choisi",a.dataset.k===k));choix=k};
@@ -982,12 +996,16 @@ const musique=(()=>{let choisi=false,ctx=null,gain=null,minuteur=0,on=false,voul
  const jouer=()=>{const b=.3;let t=ctx.currentTime+.05;const lot=AIR.slice(pas,pas+8);
   lot.forEach(([n,d])=>{if(n)cloche(N[n],t);t+=d*b});pas=(pas+8)%AIR.length;minuteur=setTimeout(jouer,lot.reduce((x,[,d])=>x+d*b,0)*1000)};
  const start=()=>{if(on||!voulu)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(!gain){gain=ctx.createGain();gain.gain.value=.35;gain.connect(ctx.destination)}ctx.resume();on=true;jouer();maj()}catch(e){console.error("musique",e)}};
- const stop=()=>{on=false;clearTimeout(minuteur);maj()};
+ const stop=()=>{on=false;clearTimeout(minuteur);if(gain&&ctx){const g=gain;g.gain.setTargetAtTime(0,ctx.currentTime,.05);setTimeout(()=>{try{g.disconnect()}catch(e){}},400);gain=null}maj()};
  const maj=()=>{const b=document.getElementById("ap-musique");if(b){b.setAttribute("aria-pressed",String(on));b.querySelector("span").textContent=on?"Couper la musique":"Mettre la musique"}};
- const premier=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("#ap-musique"))return;["pointerdown","keydown","touchstart"].forEach(ev=>removeEventListener(ev,premier,true));if(document.getElementById("appel").dataset.etat==="entrant")start()};
- ["pointerdown","keydown","touchstart"].forEach(ev=>addEventListener(ev,premier,{capture:true,once:false}));
+ const premier=e=>{if(e&&e.target&&e.target.closest&&e.target.closest("#ap-musique"))return;["pointerdown","pointerup","keydown","touchstart","touchend","click"].forEach(ev=>removeEventListener(ev,premier,true));if(document.getElementById("appel").dataset.etat==="entrant")start()};
+ ["pointerdown","pointerup","keydown","touchstart","touchend","click"].forEach(ev=>addEventListener(ev,premier,{capture:true,once:false}));
  addEventListener("load",()=>{try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume().then(()=>{if(ctx.state==="running"&&!choisi)start()}).catch(()=>{})}catch(e){}});
- return{start,stop,basculer:()=>{choisi=true;voulu=!on;on?stop():start()},joue:()=>on}})();
+ let horsVue=false;
+ addEventListener("load",()=>{const io2=new IntersectionObserver(es=>es.forEach(e=>{const a=document.getElementById("appel");
+  if(!e.isIntersecting){if(on){horsVue=true;stop()}}
+  else if(horsVue&&a.dataset.etat==="entrant"){horsVue=false;start()}}),{threshold:.15});io2.observe(document.getElementById("appel"))});
+ return{start,stop,basculer:()=>{choisi=true;horsVue=false;voulu=!on;on?stop():start()},joue:()=>on}})();
 /* L'appel du Père Noël, dans la page. APPEL : l'adresse de l'appel réel, à poser à la mise en ligne ; vide, l'appel est simulé (sa vidéo, sa voix, ses phrases). */
 const APPEL="";
 (()=>{const ap=$("appel"),v=$("pn-video"),sous=$("ap-sous"),etat=$("ap-etat");let t0=0,tic=0,dit=0,k=0;
@@ -1013,18 +1031,25 @@ const APPEL="";
 })();
 /* Le formulaire : ENVOI = adresse du back-office ou du CRM, reçoit {nom, canal, contact, expert, carte, page, date} en POST JSON ; vide, un email part vers contact@yelema.ai. */
 const ENVOI="";
-let canal="email";
+let canal="email",indic="+225";
+const INDIC=[["+225","Côte d'Ivoire"],["+221","Sénégal"],["+223","Mali"],["+226","Burkina Faso"],["+227","Niger"],["+228","Togo"],["+229","Bénin"],["+245","Guinée-Bissau"],["+224","Guinée"],["+237","Cameroun"],["+241","Gabon"],["+242","Congo"],["+243","RD Congo"],["+212","Maroc"],["+33","France"],["+32","Belgique"],["+1","États-Unis, Canada"]];
+$("indic-liste").innerHTML=INDIC.map(([c,n])=>`<li role="option" tabindex="-1" data-c="${c}"${c===indic?' aria-selected="true"':""}><b>${c}</b><span>${n}</span></li>`).join("");
+const listeIndic=o=>{$("indic-liste").hidden=!o;$("indic").setAttribute("aria-expanded",String(o))};
+$("indic").addEventListener("click",e=>{e.stopPropagation();listeIndic($("indic-liste").hidden)});
+$("indic-liste").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)return;indic=li.dataset.c;$("indic-v").textContent=indic;
+ $("indic-liste").querySelectorAll("li").forEach(x=>x.toggleAttribute("aria-selected",x===li));listeIndic(false);$("f-contact").focus()});
+addEventListener("click",e=>{if(!e.target.closest("#tel-ligne"))listeIndic(false)});
 document.querySelectorAll(".canal button").forEach(b=>b.addEventListener("click",()=>{canal=b.dataset.canal;
  document.querySelectorAll(".canal button").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
- const c=$("f-contact"),t=canal==="telephone";c.type=t?"tel":"email";c.autocomplete=t?"tel":"email";c.placeholder=t?"07 00 00 00 00":"aicha@entreprise.ci";c.setAttribute("aria-label",t?"Votre numéro":"Votre email");c.value="";c.focus()}));
+ const c=$("f-contact"),t=canal==="telephone";c.type=t?"tel":"email";c.autocomplete=t?"tel":"email";c.placeholder=t?"07 00 00 00 00":"aicha@entreprise.ci";$("form").classList.toggle("avec-indic",t);listeIndic(false);c.setAttribute("aria-label",t?"Votre numéro":"Votre email");c.value="";c.focus()}));
 $("form").addEventListener("submit",e=>{e.preventDefault();const c=$("f-contact"),f=$("f-nom"),n=f.value.trim(),v=c.value.trim();
  const faux=(el,m)=>{el.focus();el.setCustomValidity(m);el.reportValidity();setTimeout(()=>el.setCustomValidity(""),1500)};
  if(!n)return faux(f,"Votre nom");
  if(canal==="email"?!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v):!/^\+?\d{8,}$/.test(v.replace(/[\s.()-]/g,"")))return faux(c,canal==="email"?"Votre email":"Votre numéro");
  const fini=()=>{$("merci").style.display="block";e.target.querySelector("button[type=submit]").disabled=true};
- const fiche={nom:n,canal,contact:v,expert:choix,carte:cle,page:location.href,date:new Date().toISOString()};
+ const fiche={nom:n,canal,contact:canal==="telephone"?indic+" "+v:v,expert:choix,carte:cle,page:location.href,date:new Date().toISOString()};
  if(ENVOI)fetch(ENVOI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(fiche)}).then(fini,fini);
- else{location.href="mailto:contact@yelema.ai?subject="+encodeURIComponent("Mon mois offert Yelema")+"&body="+encodeURIComponent(`Nom : ${n}\n${canal==="email"?"Email":"Téléphone"} : ${v}\nExpert choisi : ${EXPERTS[choix].p}`);fini()}});
+ else{location.href="mailto:contact@yelema.ai?subject="+encodeURIComponent("Mon mois offert Yelema")+"&body="+encodeURIComponent(`Nom : ${n}\n${canal==="email"?"Email":"Téléphone"} : ${canal==="telephone"?indic+" ":""}${v}\nExpert choisi : ${EXPERTS[choix].p}`);fini()}});
 
 montrer(vk,false);
 const fiche=$("fiche");let dernier=null,tFerme=0;
