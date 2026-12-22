@@ -596,6 +596,38 @@ body.fige .bandeau-mois{visibility:hidden}
   .ap-cote{padding:40px}
   .ap-nom{font-size:38px}
 }
+
+/* === v5 === */
+.scene-pn .pn-h1{max-width:18ch}
+.ap-sous:empty{display:none}
+.ap-grand{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:14px;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);color:#fff}
+.ap-grand svg{width:22px;height:22px}
+.ap-grand[aria-pressed=true]{background:#fff;color:var(--nuit)}
+.pn-gratuit{margin:14px 0 0;color:var(--lav-2);font-size:14.5px}
+.mois{padding-top:56px}
+.mois .equipe-tete h2{max-width:22ch;margin:0 auto}
+.mois .arches-cadre{margin:26px 0 8px}
+.arche.choisi{outline:4px solid var(--or-1);outline-offset:-4px}
+.vedette{border-top:6px solid var(--cv,var(--violet))}
+.vedette.sort>*{opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.vedette.entre .v-qui,.vedette.entre .v-cadeau{animation:monte .45s both}
+.vedette.entre .v-cadeau{animation-delay:.05s}
+.vedette.entre .v-apercu{animation:zoome .6s .08s both}
+.vedette.entre .v-sait li{animation:monte .4s both;animation-delay:calc(.18s + var(--n)*.07s)}
+@keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes zoome{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.v-apercu #v-img{transition:transform .6s}
+.v-apercu:hover #v-img{transform:scale(1.02)}
+.v-sait .ic{background:color-mix(in srgb,var(--cv,var(--violet)) 14%,#fff);color:var(--cv,var(--violet))}
+.contact{display:block;max-width:560px;margin:0 auto;text-align:center}
+.contact h2{margin-bottom:18px}
+.contact form{text-align:left}
+.canal{display:flex;gap:6px;background:#f1eefb;border-radius:14px;padding:5px;margin:14px 0 8px}
+.canal button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font-family:inherit;font-size:15px;font-weight:600;color:var(--nuit);cursor:pointer}
+.canal button[aria-checked=true]{background:#fff;box-shadow:0 2px 8px rgba(54,38,106,.12);color:var(--violet)}
+.fin{padding:36px 0 26px}
+.fin .pied{border-top:0;margin-top:0;padding-top:0}
+@media (max-width:620px){.pn-puces{gap:6px}.pn-puces span{font-size:13px;padding:7px 11px}}
 </style>
 </head>
 <body>
@@ -611,13 +643,13 @@ body.fige .bandeau-mois{visibility:hidden}
   <div class="wrap">
     <nav class="nav"><a class="marque" href="https://yelema.ai" target="_blank" rel="noopener" aria-label="Yelema"><img src="img/favicon.svg" alt=""><span>Yelema</span></a><a class="connexion" href="#mois">Mon mois offert</a></nav>
     <div class="scene-pn" id="pere-noel">
-      <div class="sur"><b>Joyeux Noël</b>&nbsp;de la part de Yelema</div>
-      <h1 class="t dore pn-h1">Faites rêver vos enfants ce Noël</h1>
-      <p class="pn-lead">Notre Père Noël leur parle au téléphone. Gratuit pendant toutes les fêtes.</p>
+      <h1 class="t dore pn-h1">Passez Noël avec notre Père Noël</h1>
+      <p class="pn-lead">Il fait rêver vos enfants pendant toutes les fêtes.</p>
       <div class="appel" id="appel" data-etat="entrant">
         <div class="ap-video"><video id="pn-video" src="video/pere-noel.mp4" poster="video/pere-noel.jpg" muted loop playsinline autoplay aria-label="Le Père Noël"></video>
           <div class="ap-etat"><span class="tel-pt"></span><span id="ap-etat">Appel entrant</span></div>
-          <div class="ap-sous" id="ap-sous" aria-live="polite">Ho ho ho ! Qui est au téléphone ?</div>
+          <div class="ap-sous" id="ap-sous" aria-live="polite"></div>
+          <button type="button" class="ap-grand" id="ap-grand" aria-pressed="false" aria-label="Agrandir l'appel" title="Agrandir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
         </div>
         <div class="ap-cote">
           <div class="ap-nom">Père Noël</div>
@@ -626,15 +658,13 @@ body.fige .bandeau-mois{visibility:hidden}
           <div class="ap-entrant">
             <button type="button" class="ap-decroche" id="pn-decroche" aria-label="Appeler le Père Noël"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
             <b>Appeler le Père Noël</b>
-            <span class="ap-gratuit">Appel gratuit, sans inscription</span>
           </div>
           <div class="ap-enligne">
             <div class="ap-chrono" id="ap-chrono">00:00</div>
             <div class="ap-boutons">
               <button type="button" class="ap-b" id="ap-micro" aria-pressed="false"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></svg></span><small>Micro</small></button>
               <button type="button" class="ap-b" id="ap-hp" aria-pressed="true"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></span><small>Son</small></button>
-              <button type="button" class="ap-b" id="ap-grand" aria-pressed="false"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><small>Agrandir</small></button>
-              <button type="button" class="ap-b fin-b" id="ap-raccroche"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><small>Raccrocher</small></button>
+                            <button type="button" class="ap-b fin-b" id="ap-raccroche"><span class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><small>Raccrocher</small></button>
             </div>
           </div>
           <div class="ap-fini">
@@ -645,50 +675,45 @@ body.fige .bandeau-mois{visibility:hidden}
         </div>
       </div>
       <div class="pn-puces"><span>📖 Des contes à leur prénom</span><span>😄 Des blagues</span><span>✉️ Leur lettre au Père Noël</span></div>
+      <p class="pn-gratuit">Appel gratuit pendant toutes les fêtes, sans inscription.</p>
     </div>
   </div>
-  <a class="bandeau-mois" href="#mois"><i data-i="gift"></i><span>En janvier : <b>1 mois offert</b> avec votre Expert IA</span><i data-i="arrow-down"></i></a>
 </header>
 
 <section id="mois" class="mois">
   <div class="wrap">
-    <div class="equipe-tete rv"><div class="etiquette">Votre cadeau de janvier</div><h2 id="mois-t"></h2><p id="mois-s"></p></div>
-    <div class="vedette rv" id="vedette">
-      <div class="v-qui"><img id="v-av" alt=""><div><b id="v-nom"></b><span id="v-met"></span></div><span class="v-badge">🎁 1 mois offert</span></div>
-      <h3 class="v-cadeau" id="v-cadeau"></h3>
-      <figure class="v-apercu"><img id="v-img" alt=""><img class="v-boite" src="img/box.webp" alt=""></figure>
-      <ul class="v-sait" id="v-sait"></ul>
-      <a class="btn btn-or v-btn" href="#contact"><i data-i="gift"></i><span>Je veux mon mois offert</span></a>
-    </div>
+    <div class="equipe-tete rv"><h2>En janvier, 1 mois offert avec l'Expert IA de votre choix</h2></div>
   </div>
-</section>
-
-<section class="equipe-ia">
-  <div class="equipe-tete rv"><h2>1 mois offert avec chacun</h2><p>Choisissez votre Expert IA</p></div>
   <div class="arches-cadre">
     <div class="arches" id="gelules"></div>
     <button type="button" class="arches-nav" id="arche-prec" aria-label="Expert précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button type="button" class="arches-nav" id="arche-suiv" aria-label="Expert suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
+  <div class="wrap">
+    <div class="vedette" id="vedette" aria-live="polite">
+      <div class="v-qui"><img id="v-av" alt=""><div><b id="v-nom"></b><span id="v-met"></span></div></div>
+      <h3 class="v-cadeau" id="v-cadeau"></h3>
+      <figure class="v-apercu"><img id="v-img" alt=""><img class="v-boite" src="img/box.webp" alt=""></figure>
+      <ul class="v-sait" id="v-sait"></ul>
+      <a class="btn btn-or v-btn" href="#contact"><i data-i="gift"></i><span id="v-btn">Réserver mon mois offert</span></a>
+    </div>
+  </div>
 </section>
-
 
 <section id="contact">
   <div class="wrap">
     <div class="contact rv">
-      <div>
-        <div class="etiquette">Votre mois offert</div>
-        <h2>Réservez votre mois offert</h2>
-        <p>Un email ou un numéro suffit. On vous appelle début janvier.</p>
-      </div>
+      <h2>Réservez votre mois offert</h2>
       <form id="form" novalidate>
-        <label for="f-nom">Nom et entreprise</label>
-        <input id="f-nom" name="nom" autocomplete="name" placeholder="Aïcha, Unifood">
-        <label for="f-contact">Email ou téléphone</label>
-        <input id="f-contact" name="contact" autocomplete="email" placeholder="aicha@unifood.ci" required>
-        <button type="submit" class="btn btn-or"><i data-i="gift"></i><span>Je réserve</span></button>
+        <label for="f-nom">Votre nom</label>
+        <input id="f-nom" name="nom" autocomplete="name" placeholder="Aïcha Koné" required>
+        <div class="canal" role="radiogroup" aria-label="Vous joindre par">
+          <button type="button" role="radio" aria-checked="true" data-canal="email">Email</button>
+          <button type="button" role="radio" aria-checked="false" data-canal="telephone">Téléphone</button>
+        </div>
+        <input id="f-contact" name="contact" type="email" autocomplete="email" placeholder="aicha@entreprise.ci" aria-label="Votre email" required>
+        <button type="submit" class="btn btn-or"><i data-i="gift"></i><span>Réserver</span></button>
         <div class="merci" id="merci">Merci ! On vous contacte début janvier. Joyeux Noël 🎄</div>
-        <p class="ou">Ou écrivez-nous : <a href="mailto:contact@yelema.ai">contact@yelema.ai</a></p>
       </form>
     </div>
   </div>
@@ -698,15 +723,10 @@ body.fige .bandeau-mois{visibility:hidden}
   <div class="asterisque" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 481.89 429.85"> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(139.74 -91.68) rotate(30)"/> </g> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(557.07 280.58) rotate(150)"/> </g> <g> <rect x="194.28" y="-26.02" width="93.34" height="481.89" rx="46.67" ry="46.67" transform="translate(455.87 -26.02) rotate(90)"/> </g> </svg></div>
   <div class="neige" id="neige-bas" aria-hidden="true"></div>
   <div class="wrap" style="position:relative;z-index:2">
-    <div class="sur rv" style="justify-content:center"><b>Joyeux Noël et bonne année 2027</b></div>
-    <div class="fin-qui rv"><img src="img/avatar-pere-noel.jpg" alt=""><h2 class="t dore">Le Père Noël vous attend</h2></div>
-    <div class="actions rv" id="actions-fin">
-      <a class="btn btn-vert" data-appel href="#"><i data-i="phone"></i><span>Appeler le Père Noël</span></a>
-      <a class="btn btn-ligne" href="#contact"><i data-i="gift"></i><span>Mon mois offert</span></a>
-    </div>
     <div class="pied">
       <a class="marque" href="https://yelema.ai" target="_blank" rel="noopener"><img src="img/favicon.svg" alt=""><span>Yelema</span></a>
       <div class="pied-liens">
+        <a class="site" href="mailto:contact@yelema.ai">contact@yelema.ai</a>
         <a class="site" href="https://yelema.ai" target="_blank" rel="noopener">yelema.ai</a>
         <a href="https://www.linkedin.com/company/yelemaai/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i data-i="linkedin"></i></a>
         <a href="https://www.youtube.com/channel/UCCTTWPdFvIE2B7hUmDBp-5Q" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i data-i="youtube"></i></a>
@@ -773,17 +793,19 @@ const SAIT={
 };
 const METIER={djeneba:"de la direction",koffi:"du design",fatima:"du marketing",kouassi:"du commercial",adjoua:"du recrutement"};
 const vk=pn?"djeneba":cle, V=EXPERTS[vk];
-$("mois-t").textContent=pn?"1 mois offert avec nos Experts IA":`1 mois offert avec ${V.p}`;
-$("mois-s").textContent=pn?"Dès janvier, un Expert IA travaille pour votre entreprise.":`Votre ${V.f?"Experte":"Expert"} IA ${METIER[vk]}, dès janvier.`;
-$("v-img").src=A(`gift/${vk}.jpg`);$("v-img").alt=`Exemple de réalisation : ${V.titre}`;$("v-av").src=A(`img/avatar-${vk}.jpg`);
-$("v-nom").textContent=V.p;$("v-met").textContent=V.m;
-$("v-cadeau").textContent=V.titre;
-$("v-sait").innerHTML=SAIT[vk].map(([i,t])=>`<li><span class="ic"><i data-i="${i}"></i></span><span>${t}</span></li>`).join("");
-if(pn)$("vedette").style.display="none";
+function montrer(k,anime){if(!SAIT[k])return;const V=EXPERTS[k],b=$("vedette");
+ const poser=()=>{$("v-img").src=A(`gift/${k}.jpg`);$("v-img").alt=`Exemple de réalisation : ${V.titre}`;$("v-av").src=A(`img/avatar-${k}.jpg`);
+  $("v-nom").textContent=V.p;$("v-met").textContent=V.m;$("v-cadeau").textContent=V.titre;$("v-btn").textContent=`Réserver mon mois avec ${V.p}`;
+  $("v-sait").innerHTML=SAIT[k].map(([i,t],n)=>`<li style="--n:${n}"><span class="ic"><i data-i="${i}"></i></span><span>${t}</span></li>`).join("");
+  if(typeof ICONES!=="undefined")icones(b);document.documentElement.style.setProperty("--cv",V.c);
+  document.querySelectorAll("#gelules .arche").forEach(a=>a.classList.toggle("choisi",a.dataset.k===k));choix=k};
+ if(!anime||calme){poser();return}
+ b.classList.add("sort");setTimeout(()=>{poser();b.classList.remove("sort");b.classList.remove("entre");void b.offsetWidth;b.classList.add("entre")},220)}
+let choix=vk;
 
 // trois séries à la suite pour un défilement sans fin, la carte scannée au centre
 (()=>{const piste=$("gelules"),n=ORDRE.length;
-piste.innerHTML=[0,1,2].map(s=>ORDRE.map(k=>{const x=EXPERTS[k];return `<a class="arche${k===cle?" ici":""}" href="${page(k)}"${s===1?"":' aria-hidden="true" tabindex="-1"'}>${k==="pere-noel"?"":'<span class="badge-offert">🎁 1 mois offert</span>'}<img loading="lazy" src="${A(`img/arche-${k}.jpg`)}" alt=""><span>${k===cle?"<em>Votre carte</em>":""}<b>${x.p}</b><small>${x.m}</small></span></a>`}).join("")).join("");
+piste.innerHTML=[0,1,2].map(s=>ORDRE.map(k=>{const x=EXPERTS[k];return `<a class="arche${k===cle?" ici":""}" data-k="${k}" href="${page(k)}"${s===1?"":' aria-hidden="true" tabindex="-1"'}><img loading="lazy" src="${A(`img/arche-${k}.jpg`)}" alt=""><span>${k===cle?"<em>Votre carte</em>":""}<b>${x.p}</b><small>${x.m}</small></span></a>`}).join("")).join("");
 const c=[...piste.children];
 // neige transparente sur la carte scannée : même tirage dans les trois séries, pour que la boucle reste invisible
 let flocons="";for(let k=0;k<30;k++){const gros=k%3===0,t=gros?14+Math.random()*12:4+Math.random()*5,d=6+Math.random()*7;
@@ -843,7 +865,8 @@ const ATOUTS=[["zap","Il prend les devants","Il relance, prépare et vous rend c
 
 
 
-document.querySelectorAll("i[data-i]").forEach(el=>{const s=ICONES[el.dataset.i]; if(s) el.outerHTML=s.replace("<svg",'<svg class="i" aria-hidden="true"');});
+function icones(r){(r||document).querySelectorAll("i[data-i]").forEach(el=>{const s=ICONES[el.dataset.i]; if(s) el.outerHTML=s.replace("<svg",'<svg class="i" aria-hidden="true"');})}
+icones();
 
 function neiger(z,nb){let h="";for(let k=0;k<nb;k++){const s=10+Math.random()*18,d=14+Math.random()*16;h+=`<span style="left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${(.3+Math.random()*.6).toFixed(2)};animation-duration:${d}s;animation-delay:-${Math.random()*d}s">${FL.replace("<svg",`<svg style="animation-duration:${8+Math.random()*10}s"`)}</span>`;}z.innerHTML=h;}
 const large=innerWidth>=900;
@@ -858,7 +881,6 @@ const APPEL="";
 (()=>{const ap=$("appel"),v=$("pn-video"),sous=$("ap-sous"),etat=$("ap-etat");let t0=0,tic=0,dit=0,k=0;
  const ENTRANT=["Ho ho ho ! Qui est au téléphone ?","Tu veux une histoire ce soir ?","Tu connais la blague du lutin ?"];
  const DIT=["Ho ho ho ! Bonsoir, c'est le Père Noël.","Comment tu t'appelles, mon petit ?","Quel joli prénom ! Tu as été sage cette année ?","Tu veux une histoire ou une blague ?","Il était une fois, au bord de la lagune, une petite étoile qui avait perdu son chemin…","Ho ho ho ! Elle a retrouvé le traîneau grâce à toi !"];
- let i=0;const tourne=setInterval(()=>{if(ap.dataset.etat!=="entrant"||calme)return;sous.classList.add("cache");setTimeout(()=>{i=(i+1)%ENTRANT.length;sous.textContent=ENTRANT[i];sous.classList.remove("cache")},300)},3200);
  const mm=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
  const decrocher=()=>{if(APPEL){location.href=APPEL;return}
   ap.dataset.etat="enligne";etat.textContent="En ligne";t0=Date.now();k=0;sous.textContent=DIT[0];
@@ -866,24 +888,40 @@ const APPEL="";
   clearInterval(tic);tic=setInterval(()=>$("ap-chrono").textContent=mm(Math.floor((Date.now()-t0)/1000)),500);
   clearInterval(dit);dit=setInterval(()=>{k=(k+1)%DIT.length;sous.classList.add("cache");setTimeout(()=>{sous.textContent=DIT[k];sous.classList.remove("cache")},250)},3600);
   ap.scrollIntoView({behavior:"smooth",block:"center"})};
- const raccrocher=()=>{ap.dataset.etat="fini";etat.textContent="Appel terminé";clearInterval(tic);clearInterval(dit);v.muted=true;sous.textContent="Ho ho ho, à bientôt !"};
+ const raccrocher=()=>{ap.dataset.etat="fini";etat.textContent="Appel terminé";clearInterval(tic);clearInterval(dit);v.muted=true;sous.textContent=""};
  $("pn-decroche").addEventListener("click",decrocher);$("ap-rappel").addEventListener("click",decrocher);
- document.querySelectorAll("[data-appel]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();decrocher()}));
- const grand=on=>{ap.classList.toggle("plein",on);document.body.classList.toggle("fige",on);const b=$("ap-grand");b.setAttribute("aria-pressed",String(on));b.querySelector("small").textContent=on?"Réduire":"Agrandir"};
+ 
+ const grand=on=>{ap.classList.toggle("plein",on);document.body.classList.toggle("fige",on);const b=$("ap-grand");b.setAttribute("aria-pressed",String(on));b.setAttribute("aria-label",on?"Réduire l'appel":"Agrandir l'appel");b.title=on?"Réduire":"Agrandir"};
  $("ap-grand").addEventListener("click",()=>grand(!ap.classList.contains("plein")));
  document.addEventListener("keydown",e=>{if(e.key==="Escape")grand(false)});
  $("ap-raccroche").addEventListener("click",()=>{grand(false);raccrocher()});
  $("ap-micro").addEventListener("click",e=>{const b=e.currentTarget,on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));b.querySelector("small").textContent=on?"Micro coupé":"Micro"});
  $("ap-hp").addEventListener("click",e=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});e.currentTarget.setAttribute("aria-pressed",String(!v.muted));e.currentTarget.querySelector("small").textContent=v.muted?"Son coupé":"Son"});
 })();
-/* Le formulaire : ENVOI reçoit {nom, contact, carte} en POST JSON ; vide, un email part vers contact@yelema.ai. */
+/* Le formulaire : ENVOI = adresse du back-office ou du CRM, reçoit {nom, canal, contact, expert, carte, page, date} en POST JSON ; vide, un email part vers contact@yelema.ai. */
 const ENVOI="";
-$("form").addEventListener("submit",e=>{e.preventDefault();const c=$("f-contact"),n=$("f-nom").value.trim(),v=c.value.trim();
- if(!/@|\d{6,}/.test(v.replace(/[\s.()-]/g,""))){c.focus();c.setCustomValidity("Votre email ou votre numéro");c.reportValidity();setTimeout(()=>c.setCustomValidity(""),1500);return}
- const fini=()=>{$("merci").style.display="block";e.target.querySelector("button").disabled=true};
- if(ENVOI)fetch(ENVOI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nom:n,contact:v,carte:cle})}).then(fini,fini);
- else{location.href="mailto:contact@yelema.ai?subject="+encodeURIComponent("Mon mois offert Yelema")+"&body="+encodeURIComponent(`Nom et entreprise : ${n}\nContact : ${v}\nCarte : ${E.p}`);fini()}});
+let canal="email";
+document.querySelectorAll(".canal button").forEach(b=>b.addEventListener("click",()=>{canal=b.dataset.canal;
+ document.querySelectorAll(".canal button").forEach(x=>x.setAttribute("aria-checked",String(x===b)));
+ const c=$("f-contact"),t=canal==="telephone";c.type=t?"tel":"email";c.autocomplete=t?"tel":"email";c.placeholder=t?"07 00 00 00 00":"aicha@entreprise.ci";c.setAttribute("aria-label",t?"Votre numéro":"Votre email");c.value="";c.focus()}));
+$("form").addEventListener("submit",e=>{e.preventDefault();const c=$("f-contact"),f=$("f-nom"),n=f.value.trim(),v=c.value.trim();
+ const faux=(el,m)=>{el.focus();el.setCustomValidity(m);el.reportValidity();setTimeout(()=>el.setCustomValidity(""),1500)};
+ if(!n)return faux(f,"Votre nom");
+ if(canal==="email"?!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v):!/^\+?\d{8,}$/.test(v.replace(/[\s.()-]/g,"")))return faux(c,canal==="email"?"Votre email":"Votre numéro");
+ const fini=()=>{$("merci").style.display="block";e.target.querySelector("button[type=submit]").disabled=true};
+ const fiche={nom:n,canal,contact:v,expert:choix,carte:cle,page:location.href,date:new Date().toISOString()};
+ if(ENVOI)fetch(ENVOI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(fiche)}).then(fini,fini);
+ else{location.href="mailto:contact@yelema.ai?subject="+encodeURIComponent("Mon mois offert Yelema")+"&body="+encodeURIComponent(`Nom : ${n}\n${canal==="email"?"Email":"Téléphone"} : ${v}\nExpert choisi : ${EXPERTS[choix].p}`);fini()}});
 
+montrer(vk,false);
+$("gelules").addEventListener("click",e=>{const a=e.target.closest(".arche");if(!a)return;e.preventDefault();const k=a.dataset.k;
+ if(k==="pere-noel"){$("appel").scrollIntoView({behavior:"smooth",block:"center"});return}
+ a.scrollIntoView({behavior:calme?"instant":"smooth",inline:"center",block:"nearest"});montrer(k,true);
+ history.replaceState(null,"",`?carte=${cle}${k!==cle?"&expert="+k:""}`)});
+/* les flèches du carrousel changent aussi le bloc : l'Expert au centre devient le choix */
+["arche-prec","arche-suiv"].forEach(id=>$(id).addEventListener("click",()=>setTimeout(()=>{const p=$("gelules"),m=p.scrollLeft+p.clientWidth/2;let best=null,d=1e9;
+ p.querySelectorAll(".arche").forEach(a=>{const x=Math.abs(a.offsetLeft+a.offsetWidth/2-m);if(x<d){d=x;best=a}});
+ if(best&&best.dataset.k!=="pere-noel"&&best.dataset.k!==choix)montrer(best.dataset.k,true)},650)));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".rv").forEach((el,k)=>{el.style.transitionDelay=(k%3)*80+"ms";io.observe(el)});
 if(q.has("capture"))document.querySelectorAll(".rv").forEach(el=>el.classList.add("vu"));
